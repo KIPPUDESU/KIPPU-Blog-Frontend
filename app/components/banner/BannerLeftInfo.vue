@@ -1,13 +1,13 @@
 <template>
-  <!-- banner的左侧文字容器 -->
   <div
-    class="linear flex flex-col w-full h-full min-w-0 mt-4 ml-18 z-20 font-bold text-black/60 transition-all duration-600"
-    :class="ChengeStore.PlaneOrSolid ? ' transform-y-0' : ' -translate-y-full'"
+    class="min-w-0 w-full pl-4 pr-2 font-bold text-black/60 transition-all duration-600 ease-in-out sm:pl-8 lg:mt-4 lg:h-full lg:pl-14 xl:pl-18 2xl:mt-0 2xl:pl-0"
+    :class="ChengeStore.PlaneOrSolid ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'"
+    :aria-hidden="!ChengeStore.PlaneOrSolid"
   >
-    <h1 class="transition-all duration-600 ease-in-out text-[clamp(2px,6vw,72px)] leading-tight whitespace-nowrap">ターゲット は</h1>    
-    <!-- 文字中割线 -->
-    <div class="transition-all duration-600 ease-in-out w-[clamp(120px,40vw,720px)] h-1 bg-black/50 rounded-md"></div>
-    <h1 class="transition-all duration-600 ease-in-out text-[clamp(2px,5vw,84px)] leading-tight whitespace-nowrap">Full Stack Developer</h1>  </div>
+    <p class="text-[clamp(1rem,4.3vw,4.5rem)] leading-tight whitespace-nowrap lg:text-[clamp(2rem,6vw,4.5rem)]">ターゲット は</p>
+    <div class="my-1 h-0.5 w-full max-w-180 rounded-md bg-black/50 sm:h-1 lg:my-0 lg:w-[min(100%,40vw)]"></div>
+    <p class="text-[clamp(1.25rem,4.8vw,5.25rem)] leading-tight lg:whitespace-nowrap lg:text-[clamp(2.25rem,4.5vw,5.25rem)] 2xl:text-[clamp(2.25rem,5vw,5.25rem)]">Full Stack Developer</p>
+  </div>
 </template>
 
 <script setup lang="ts">

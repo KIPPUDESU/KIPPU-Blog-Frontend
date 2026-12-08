@@ -1,13 +1,16 @@
 <template>
-  <div 
+  <div
+  ref="listRef"
+  tabindex="-1"
   class="
-  flex flex-col justify-between items-center w-full">
+  flex w-full min-w-0 scroll-mt-14 flex-col items-center outline-none">
     <Transition :name="isNextPage ? 'fade-left' : 'fade-right'" mode="out-in">
       <div 
       :key="PageNum"
       class="
       transition-all duration-800 ease-in-out
-      grid grid-cols-2 w-full p-8 gap-8
+      grid grid-cols-1 w-full gap-3 p-3 sm:grid-cols-2 sm:gap-4 sm:p-5
+      lg:p-8 lg:gap-8
       "
       :class="isIre ? 'opacity-100' : 'opacity-0' "
       >
@@ -29,7 +32,7 @@
           />
           <div 
           v-if="!Videos || Videos.length === 0" 
-          class="text-center text-gray-500 mt-8 col-span-2">
+          class="text-center text-gray-500 mt-8 col-span-full">
             <p>未能找到任何视频...</p>
           </div>
         </template>
@@ -38,6 +41,7 @@
     <!-- 分页按钮 -->
       <VideoPaginator
         :PageNum="PageNum"
+        :has-next="!!haveNextPage?.length"
         @subPage="subPage"
         @addPage="addPage"
       />
@@ -45,10 +49,6 @@
 </template>
 
 <script setup lang="ts">
-import { useTestStore } from '#imports'
-
-const ChengeStore = useTestStore()
-
 interface Video {
   id: string;
   title: string;
@@ -59,6 +59,7 @@ interface Video {
 
 
 // 动画
+const listRef = ref<HTMLElement | null>(null)
 const isNextPage = ref<boolean>(true)
 const isIre = ref<boolean>(false)
 
@@ -81,7 +82,7 @@ const PageNum = ref(
 )
 
 // 视频数据获取
-const { data: videos, pending: isVideosLoading, refresh: refreshVideos } =
+const { data: videos, pending: isVideosLoading } =
 // 去掉阻塞式加载确保加载动画可以显示
 useAsyncData(
     `videos-page-${PageNum.value}`,
@@ -140,9 +141,9 @@ function addPage() {
     }
 }
 
-// 页面变化启动启动两个 refresh 重启查询
 watch(PageNum, () => {
-    refreshVideos()
+    listRef.value?.focus({ preventScroll: true })
+    listRef.value?.scrollIntoView({ block: 'start' })
     refreshHaveNextPage()
 })
 </script>

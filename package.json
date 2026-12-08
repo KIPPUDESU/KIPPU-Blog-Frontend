@@ -2,6 +2,9 @@
   "name": "nuxt-app",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -12,24 +15,29 @@
   "dependencies": {
     "cheerio": "^1.1.2",
     "headroom.js": "^0.12.0",
-    "nuxt": "^4.0.0",
-    "sharp": "^0.34.3",
+    "nuxt": "^4.7.1",
+    "pinia": "^3.0.4",
+    "sharp": "^0.35.6",
     "tailwind-scrollbar-hide": "^4.0.0",
-    "vue": "^3.5.16",
-    "vue-router": "^4.5.1"
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.3"
   },
   "packageManager": "pnpm@10.11.1+sha512.e519b9f7639869dc8d5c3c5dfef73b3f091094b0a006d7317353c72b124e80e1afd429732e28705ad6bfa1ee879c1fce46c128ccebd3192101f43dd67c667912",
   "devDependencies": {
-    "@nuxt/content": "^3.6.0",
-    "@nuxt/kit": "^4.0.0",
-    "@nuxtjs/seo": "^3.1.0",
-    "@nuxtjs/tailwindcss": "7.0.0-beta.0",
-    "@pinia/nuxt": "^0.11.1",
-    "@tailwindcss/typography": "^0.5.16",
+    "@nuxt/content": "^3.17.0",
+    "@nuxt/devtools": "^3.4.4",
+    "@nuxt/kit": "^4.7.1",
+    "@nuxtjs/seo": "^6.1.0",
+    "@pinia/nuxt": "^0.11.3",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/headroom.js": "^0.12.4",
-    "pinia-plugin-persistedstate": "^4.3.0",
-    "tailwindcss": "^4.1.8",
+    "pinia-plugin-persistedstate": "^4.7.1",
+    "satori": "^0.64.3",
+    "tailwindcss": "^4.3.5",
     "unist-util-visit": "^5.0.0",
-    "zod": "^4.0.5"
+    "unstorage": "^1.17.6",
+    "zod": "^4.6.7"
   }
 }

@@ -1,6 +1,6 @@
 
 <template>
-  <div class="relative w-full h-screen overflow-hidden flex justify-center items-center">
+  <div class="relative flex min-h-dvh w-full items-center justify-center px-4 py-8 lg:min-h-screen">
     <!-- 动态背景层 -->
     <div 
       class="absolute top-0 left-0 w-full h-full transition-all duration-700 ease-in-out bg-gray-100"
@@ -11,7 +11,7 @@
     <!-- 登录表单容器 -->
     <div 
       class="
-        relative z-10 w-full max-w-md px-8 py-10
+        relative z-10 w-full max-w-md px-5 py-7 sm:px-8 sm:py-10
         bg-white shadow-2xl rounded-lg
       "
     >

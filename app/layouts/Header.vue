@@ -1,35 +1,22 @@
 <template>
-<div 
-ref="headerRef"
-class="
- transition-all duration-600 linear 
- top-0 z-30 lg:h-12 flex w-full justify-between backdrop-blur-lg
- shadow-md sticky"
-:class="ChengeStore.PlaneOrSolid ?
- 'bg-gray-100 shadow-black/0':
- 'bg-gray-300/20 shadow-black/20'" 
- >
-    <!-- 顶部横线 -->
-    <div 
-    class="
-    transition-all duration-600 linear 
-    w-96/100 rounded-2xl
-    absolute left-1/2 -translate-x-1/2 z-30 h-0.5 bg-gray-300"
-    :class="ChengeStore.PlaneOrSolid?
-    'top-12' : '-top-20' "
-    ></div>
-    <!-- 左侧logo -->
-    <div 
-    class="
-    flex p-6 mx-4 w-60 h-12 justify-center items-center">
-       <NuxtLink to="/">
-            <img src="/img/blog-header.svg" alt="">
-       </NuxtLink>
+  <header
+    ref="headerRef"
+    class="sticky top-0 z-30 h-12 w-full shadow-md backdrop-blur-lg transition-all duration-600 ease-linear"
+    :class="ChengeStore.PlaneOrSolid ? 'bg-gray-100 shadow-black/0' : 'bg-gray-300/20 shadow-black/20'"
+  >
+    <div class="relative mx-auto flex h-full w-full max-w-site items-center">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute left-1/2 z-30 h-0.5 w-96/100 -translate-x-1/2 rounded-2xl bg-gray-300 transition-all duration-600 ease-linear"
+        :class="ChengeStore.PlaneOrSolid ? 'top-12' : '-top-20'"
+      ></div>
+      <NuxtLink to="/" class="mx-4 flex h-full w-36 items-center sm:w-44 lg:w-60 lg:justify-center lg:px-6">
+        <img src="/img/blog-header.svg" alt="KIPPU Blog 首页" class="w-full">
+      </NuxtLink>
     </div>
-    <!-- 右侧用户组件 -->
-
-</div>
+  </header>
 </template>
+
 
 <script setup lang="ts">
 import Headroom from 'headroom.js'

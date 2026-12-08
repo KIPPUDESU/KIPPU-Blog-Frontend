@@ -1,6 +1,7 @@
 # KIPPU Blog Frontend
 
-本项目基于 Nuxt 3 和 Tailwind CSS 构建、是一个高度定制化的个人博客前端  
+本项目基于 Nuxt 4 和 Tailwind CSS 构建，是一个高度定制化的个人博客前端。
+
 此博客不仅作为简单的内容展示平台，更是一个汇集作者审美理解，集成丰富动态交互和现代 Web 技术栈的个人作品集  
 
 ## 功能与特性
@@ -26,7 +27,7 @@
 
 *   **框架**: [Nuxt 4](https://nuxt.com/)
 *   **视图层**: [Vue 3](https://vuejs.org/)
-*   **UI 框架**: [Tailwind CSS](https://tailwindcss.com/)
+*   **UI 框架**: Tailwind CSS 4 通过官方 `@tailwindcss/vite` 插件接入，全局样式入口在 `app/assets/css/main.css`。[官方接入文档](https://tailwindcss.com/docs/installation/framework-guides/nuxt)
 *   **状态管理**: [Pinia](https://pinia.vuejs.org/) & `pinia-plugin-persistedstate`
 *   **内容管理**: [Nuxt Content v3](https://content.nuxt.com/)
 *   **语言**: [TypeScript](https://www.typescriptlang.org/)
@@ -35,7 +36,7 @@
 ## 本地开发
 
 **环境要求**:
-*   Node.js (v22.14.0)
+*   Node.js（22.x 从 22.22.3 起，24.x 从 24.15.0 起，或 26.0.0 及以上）
 *   pnpm
 
 **1. 克隆仓库**
@@ -61,6 +62,8 @@ pnpm run build
 # 本地预览生产版本
 pnpm run preview
 ```
+
+部署时，在运行环境中设置至少 32 个字符的随机密钥 `NUXT_APP_SECRET`，用于签名社交分享预览图的 URL。可运行 `openssl rand -hex 32` 生成一次，并让同一站点的各实例使用同一个值。
 
 ## 项目结构
 

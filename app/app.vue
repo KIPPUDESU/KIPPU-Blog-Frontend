@@ -36,11 +36,6 @@ nuxtApp.hook('page:finish', () => {
 </template>
 
 <style>
-@import "tailwindcss";
-@import 'tailwind-scrollbar-hide/v4';
-/* 忽略的警告 */
-@plugin "@tailwindcss/typography";
-
 /* 为 TransitionCover 的淡入淡出效果定义 CSS */
 .fade-enter-active,
 .fade-leave-active {

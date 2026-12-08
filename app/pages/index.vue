@@ -1,7 +1,7 @@
 <template>
-<div class="page-container">
+<div class="page-container w-full">
   <!-- 全页面容器 -->
-  <div class="relative">
+  <div class="relative bg-white">
     <!-- 首页 Banner 容器 -->
     <HomeBanner />
   </div>
@@ -10,36 +10,37 @@
 
   <!-- 分页 -->
   <div 
-  class="flex relative bg-gray-100 w-full h-340">
+  class="relative mx-auto flex w-full max-w-site flex-col gap-2 bg-slate-50 sm:gap-4 sm:bg-gray-100 lg:flex-row lg:gap-0">
     <!-- 左侧信息容器 -->
     <LeftInfoPanel @change-class="onChangeClass" />
     <!-- 文章预览卡片 -->
-    <div class="relative w-full h-full py-5 px-5">
+    <section ref="contentPanel" :aria-label="titleMap[defaultComp]" class="relative w-full min-w-0 scroll-mt-14 self-start px-4 pb-5 sm:px-5 lg:flex-1 lg:py-5">
       <!-- 为线条边框容器设定大小 -->
-      <div class="relative flex flex-col w-full h-full py-[20px] px-[20px]">
+      <div class="relative w-full sm:p-4 lg:p-5">
         <!-- 放边框线条的地方，用 absolute -->
-        <div class="absolute flex flex-col inset-0">
+        <div aria-hidden="true" class="pointer-events-none flex h-2 flex-col text-slate-300 sm:absolute sm:inset-0 sm:h-auto">
           <!-- 顶边框 -->
-          <div class="flex flex-row w-full h-[20px]">
+          <div class="flex h-2 w-full flex-row sm:h-[20px]">
             <!-- 左上角 -->
             <div 
             class="
             transition-all duration-600 ease-in-out
-            w-[22px] h-[22px] -translate-x-[1.5px] -translate-y-[1.5px]
-            border-t-[3.5px] border-l-[3.5px] border-black/20"
+            size-2 shrink-0 border-t border-l border-current
+            sm:size-[22px] sm:shrink sm:-translate-x-[1.5px] sm:-translate-y-[1.5px]
+            sm:border-t-[3.5px] sm:border-l-[3.5px] sm:border-black/20"
             :class="ChengeStore.PlaneOrSolid?
-            'rounded-tl-none' : 'rounded-tl-xl'">
+            'rounded-tl-none' : 'rounded-tl-md sm:rounded-tl-xl'">
             </div>
             <!-- 顶横 -->
-            <div class="w-full h-[3px] mx-6 -translate-y-[1.5px] bg-black/20"></div>
+            <div class="mx-1.5 h-px w-full bg-current sm:mx-6 sm:h-[3px] sm:-translate-y-[1.5px] sm:bg-black/20"></div>
             <!-- 右上圆 -->
             <!-- 容器 -->
-            <div class="relative w-[22px] h-[22px]">
-              <div class="absolute right-0 top-0 w-4 h-4 bg-black/20 rounded-full translate-x-1/2 -translate-y-1/2"></div>
+            <div class="relative size-1 sm:size-[22px]">
+              <div class="absolute top-0 right-0 size-1.5 -translate-y-1/2 rounded-full bg-current sm:size-4 sm:translate-x-1/2 sm:bg-black/20"></div>
             </div>
           </div>
           <!-- 左右边框 -->
-          <div class="flex flex-1 flex-row justify-between">
+          <div class="hidden flex-1 flex-row justify-between sm:flex">
             <!-- 左边竖线 -->
             <div class="flex flex-col w-[3px] inset-y-0 pt-6 gap-6">
               <div class="flex w-[3px] h-full -translate-x-[1.5px] bg-black/20 rounded-b-2xl"></div>
@@ -52,55 +53,35 @@
             </div>      
           </div>
         </div>
-          <!-- 中间 display -->
-          <div class="relative flex justify-center w-full h-full">
-            <!-- 三层背景容器 -->
-            <div 
-            class="
-            transition-all duration-600 ease-in-out
-            absolute flex-row z-10 w-full h-316
-            justify-center items-center 
-            bg-pink-100 rounded-t-xl
-            flex"
-            :class="ChengeStore.PlaneOrSolid?
-            'shadow-none' : 'shadow-lg'"
+        <!-- 叠层跟随当前栏目的内容高度。 -->
+        <div
+          class="relative rounded-t-xl transition-[padding,box-shadow] duration-600 ease-in-out sm:bg-pink-100"
+          :class="ChengeStore.PlaneOrSolid ? 'py-0 shadow-none' : 'sm:py-1 sm:shadow-lg lg:py-4'"
+        >
+          <div
+            class="rounded-t-xl transition-[padding] duration-600 ease-in-out sm:bg-gray-50"
+            :class="ChengeStore.PlaneOrSolid ? 'py-0' : 'sm:py-1 lg:py-4'"
+          >
+            <div
+              class="relative min-w-0 overflow-clip transition-[background-color,border-radius] duration-600 ease-in-out"
+              :class="ChengeStore.PlaneOrSolid ? 'sm:bg-gray-100' : 'sm:rounded-t-xl sm:bg-white'"
             >
-              <div 
-              class="
-              transition-all duration-600 ease-in-out
-              relative flex flex-row w-full z-20 justify-center items-center 
-              bg-gray-50 rounded-t-xl
-              "
-              :class="ChengeStore.PlaneOrSolid?
-              'h-316' :
-              'h-308' "
-              >
-                <div 
-                class="
-                transition-all duration-600 ease-in-out
-                flex relative z-20 w-full overflow-hidden"
-                :class="ChengeStore.PlaneOrSolid?
-                'h-316 bg-gray-100 rounded-t-none' :
-                'h-300 bg-white rounded-t-xl' "
-                >
-                  <component :is="compMap[defaultComp]" />
-                </div>
-              </div>
+              <component :is="compMap[defaultComp]" />
             </div>
           </div>
-        
+        </div>
       </div>
-    </div>
+    </section>
   </div>
   <!-- 下层容器 -->
-  <div class="flex relative bg-gray-100 w-full h-max">
+  <div class="relative mx-auto flex h-max w-full max-w-site bg-gray-100">
     <LowerPane />
   </div>
 </div>
 </template>
 
 <script setup lang="ts">
-import { ref, shallowRef, type Component } from 'vue'
+import { nextTick, ref, type Component } from 'vue'
 // 全局状态管理
 import { useTestStore } from '#imports'
 
@@ -137,10 +118,18 @@ const titleMap: Record<string, string> = {
 }
 
 const defaultComp = ref<string>('ArticlesList')
+const contentPanel = ref<HTMLElement | null>(null)
 
-function onChangeClass(compName: string) {
+async function onChangeClass(compName: string) {
   if (compName in compMap) {
+    if (compName === defaultComp.value) return
+    const panel = contentPanel.value
+    const wasAboveViewport = panel && panel.getBoundingClientRect().top < 0
     defaultComp.value = compName
+    if (wasAboveViewport) {
+      await nextTick()
+      panel.scrollIntoView({ block: 'start' })
+    }
   }
   else {
     console.warn(`[onChangeClass] Unknown component: "${compName}" Wt F**K did u just pass in?`)

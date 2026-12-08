@@ -1,143 +1,163 @@
 <template>
-<div 
+<div
+ref="listRef"
+tabindex="-1"
 class="
-flex flex-col justify-between items-center
-w-full h-full">
+flex w-full min-w-0 scroll-mt-14 flex-col items-center outline-none">
     <!-- 翻页动画容器 -->
     <Transition :name="isNextPage ? 'fade-left' : 'fade-right'" mode="out-in">
         <div
-        v-if="!articlesPending"
-        :key="PageNum"
+        ref="gridRef"
+        :key="initialLoading ? 'skeleton' : isPhone ? 0 : currentPage"
         class="
         transition-all duration-800 ease-in-out
-        flex flex-wrap w-full justify-center
+        grid w-full grid-cols-1 max-sm:divide-y max-sm:divide-slate-200/80 sm:grid-cols-3 sm:gap-4 sm:p-5
+        lg:flex lg:flex-wrap lg:justify-center lg:gap-0 lg:p-0 lg:pb-3
+        3xl:max-w-[96rem] 3xl:gap-y-6 3xl:px-4 3xl:py-6
+        3xl:*:mx-3 3xl:*:mt-0 3xl:*:w-[calc(25%_-_1.5rem)] 3xl:*:h-auto
         "
         :class="isIre ? 'opacity-100' : 'opacity-0' "
         >
-            <ArticleCard
-            v-for="article in articles"
-            :key="article.id"
-            :card="{
-            date: article.date,
-            image: article.image || '/img/egudown.png',
-            title: article.title,
-            classify: article.classify || '未分类', 
-            path: article.path,
-            }"
-            :PlaneOrSolid="ChengeStore.PlaneOrSolid"
-            :to="`/`"
-            />
-        </div>
-        <div
-        v-else
-        key="skeleton"
-        class="
-        transition-all duration-800 ease-in-out
-        flex flex-wrap w-full justify-center
-        "
-        :class="isIre ? 'opacity-100' : 'opacity-0' "
-        >
-            <ArticleCardSkeleton v-for="i in MaxArticleCard" :key="i" />
+            <template v-if="initialLoading">
+                <ArticleCardSkeleton v-for="i in pageSize" :key="i" />
+            </template>
+            <div v-else-if="initialError" class="col-span-full py-5 text-center text-sm text-slate-600">
+                <p>文章暂时未能加载。</p>
+                <button type="button" class="min-h-11 cursor-pointer px-4 font-medium text-blue-700 underline underline-offset-4" @click="refreshArchive()">重新加载</button>
+            </div>
+            <p v-else-if="!articles.length" class="col-span-full py-5 text-center text-sm text-slate-600">暂无文章</p>
+            <template v-else>
+                <ArticleCard
+                v-for="article in articles"
+                :key="article.id"
+                :card="{
+                date: article.date,
+                image: article.image || '/img/egudown.png',
+                title: article.title,
+                classify: article.classify || '未分类',
+                path: article.path,
+                }"
+                :PlaneOrSolid="theme.PlaneOrSolid"
+                />
+            </template>
         </div>
     </Transition>
-        <!-- 分页按钮 -->
-        <!-- 使用双重否定 !! 将表达式强制转换为一个严格的布尔值 -->
-        <ArticlePaginator
-          :PageNum="PageNum"
-          @subPage="subPage"
-          @addPage="addPage"
-        />
+    <ArticlePaginator
+      v-if="archive && articles.length"
+      :PageNum="currentPage"
+      :has-next="hasNext"
+      :shown-count="loadedArticles.length"
+      :total-count="totalCount"
+      :batch-size="pageSize"
+      :loading="loadingPage"
+      :error="pageError"
+      @subPage="showPage(currentPage - 1)"
+      @addPage="showPage(currentPage + 1)"
+      @load-more="showPage(Math.ceil(loadedArticles.length / pageSize), true)"
+      @back-to-start="backToStart"
+    />
 </div>
 </template>
 
 <script setup lang="ts">
-// 全局状态管理
-import { useTestStore } from '#imports'
+const theme = useTestStore()
+const listRef = useTemplateRef<HTMLElement>('listRef')
+const gridRef = useTemplateRef<HTMLElement>('gridRef')
+const isIre = ref(false)
+const isNextPage = ref(true)
+const isPhone = ref(false)
+const pageSize = 12
 
-// 把useTestStore存入ChengeStore
-const ChengeStore = useTestStore()
-
-// 动画
-const isNextPage = ref<boolean>(true)
-const isIre = ref<boolean>(false)
+let phoneQuery: MediaQueryList | undefined
+function updateViewport() {
+    isPhone.value = phoneQuery?.matches ?? false
+}
 
 onMounted(() => {
-  setTimeout(() => {
     isIre.value = true
-  },50)
+    phoneQuery = window.matchMedia('(width < 40rem)')
+    updateViewport()
+    phoneQuery.addEventListener('change', updateViewport)
+})
+onBeforeUnmount(() => phoneQuery?.removeEventListener('change', updateViewport))
+
+function fetchArticlePage(page: number) {
+    return queryCollection('blog')
+        .order('date', 'DESC')
+        .order('path', 'ASC')
+        .select('id', 'path', 'title', 'date', 'image', 'classify')
+        .skip(page * pageSize)
+        .limit(pageSize)
+        .all()
+}
+
+const { data: archive, status, error: initialError, refresh: refreshArchive } = useAsyncData('article-archive', async () => {
+    const [firstPage, total] = await Promise.all([fetchArticlePage(0), queryCollection('blog').count()])
+    return { firstPage, total }
+})
+const initialLoading = computed(() => !archive.value && (status.value === 'idle' || status.value === 'pending'))
+
+const currentPage = ref(0)
+const loadingPage = ref(false)
+const pageError = ref(false)
+const reachedEnd = ref(false)
+const extraArticles = shallowRef<Awaited<ReturnType<typeof fetchArticlePage>>>([])
+const loadedArticles = computed(() => [...(archive.value?.firstPage ?? []), ...extraArticles.value])
+const totalCount = computed(() => {
+    if (!archive.value) return null
+    if (reachedEnd.value || archive.value.firstPage.length < pageSize) return loadedArticles.value.length
+    return archive.value.total
+})
+const articles = computed(() => {
+    if (isPhone.value) return loadedArticles.value
+    const start = currentPage.value * pageSize
+    return loadedArticles.value.slice(start, start + pageSize)
+})
+const hasNext = computed(() => {
+    const shown = isPhone.value ? loadedArticles.value.length : (currentPage.value + 1) * pageSize
+    return shown < (totalCount.value ?? 0)
 })
 
-// 卡片渲染数据获取(异步)
-const MaxArticleCard = 12
+function backToStart() {
+    listRef.value?.focus({ preventScroll: true })
+    listRef.value?.scrollIntoView({ block: 'start' })
+}
 
-// const PageNum = ref(1)
-// 替换为haruki的更安全的类型(~~有必要吗~~)
-const PageNum = ref(
-    (() => {
-        const PageNum = (0)
-        // 保证分页数始终为合法非负数
-        if ( PageNum < 0 ) {
-            return 0
+async function showPage(page: number, append = false) {
+    const offset = page * pageSize
+    if (loadingPage.value || page < 0 || offset >= (totalCount.value ?? 0)) return
+
+    const origin = document.activeElement
+    pageError.value = false
+    if (offset >= loadedArticles.value.length) {
+        loadingPage.value = true
+        try {
+            const batch = await fetchArticlePage(page)
+            extraArticles.value = [...extraArticles.value, ...batch]
+            reachedEnd.value = batch.length < pageSize
+            if (!batch.length) return
+        } catch {
+            pageError.value = true
+            return
+        } finally {
+            loadingPage.value = false
         }
-        return PageNum
-    })()
-)
+    }
 
+    isNextPage.value = page > currentPage.value
+    currentPage.value = page
+    if (!append) {
+        backToStart()
+        return
+    }
 
-// const { data: articles } = await useAsyncData('article', () => queryContent('blog').find())
-// 以上编写中，最新的 Nuxt Content v3 已经不再提供 queryContent() 
-// 改用基于「集合（collection）」的新 API：
-// const { data: articles } = 
-// await useAsyncData('article', () => 
-// // 目标是在 nuxt.config 里定义的 blog
-// // .all() 把集合里所有文档取出来
-// queryCollection('blog').all()
-// )
-
-// 返回值：refresh/execute：可用于刷新函数返回的数据的函数
-const { data: articles, refresh: refreshArticles, pending: articlesPending } =
-useAsyncData(
-    `articles-page-${PageNum.value}`,
-    () => queryCollection('blog')
-    // sql风格
-    .order('date', 'DESC')
-    .limit(MaxArticleCard)
-    .skip( PageNum.value * MaxArticleCard )
-    .all()
-)
-
-// 检测本页过后是否依旧有文章存在
-const { data: haveNextPage, refresh: refreshHaveNextPage } =
-useAsyncData(
-    `articles-haveNext-${PageNum.value}`,
-    () => queryCollection('blog')
-    .order('date', 'DESC')
-    .skip( (PageNum.value + 1 ) * MaxArticleCard )
-    .limit(1)
-    .select('title')
-    .all()
-)
-
-// 加减方法
-function subPage() {
-    if ( PageNum.value > 0 ) {
-        PageNum.value--
-        isNextPage.value = false
+    // 键盘用户可以从新出现的第一篇继续阅读，原文章保持在原处。
+    await nextTick()
+    if (isPhone.value && origin instanceof HTMLButtonElement &&
+        (document.activeElement === origin || document.activeElement === document.body)) {
+        gridRef.value?.querySelectorAll<HTMLElement>(':scope > a')[offset]?.focus({ preventScroll: true })
     }
 }
-function addPage() {
-    // 数组长度大于零才启用
-    if ( haveNextPage.value && haveNextPage.value.length > 0 ) {
-        PageNum.value++
-        isNextPage.value = true
-    }
-}
-
-// 页面变化启动启动两个 refresh 重启查询
-watch(PageNum, () => {
-    refreshArticles()
-    refreshHaveNextPage()
-})
 </script>
 
 <style scoped>

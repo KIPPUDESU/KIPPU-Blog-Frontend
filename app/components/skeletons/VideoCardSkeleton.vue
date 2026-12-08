@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-32 mt-0 rounded-lg bg-gray-200 relative overflow-hidden">
+  <div class="w-full h-33 lg:h-32 rounded-lg bg-gray-200 relative overflow-hidden">
     <div class="absolute top-0 left-0 w-full h-full 
                 bg-gradient-to-r from-transparent via-white/50 to-transparent 
                 animate-[shimmer_1.5s_infinite]">

@@ -1,4 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
   // ssr: false,
   srcDir: 'app/',
@@ -13,13 +15,15 @@ export default defineNuxtConfig({
   },
 
   modules: [
-    '@nuxtjs/tailwindcss',
-    '@tailwindcss/typography',
     '@pinia/nuxt',
-    'pinia-plugin-persistedstate',
+    'pinia-plugin-persistedstate/nuxt',
     '@nuxt/content',
     '@nuxtjs/seo',
   ],
+  css: ['~/assets/css/main.css'],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   components: [
     '~/components',
     {
@@ -43,10 +47,8 @@ export default defineNuxtConfig({
       pathPrefix: false,
     }
   ],
-  // better-sqlite3编译出现问题，node22.5.0以上可以如此解决（实验性功能）
-  // https://content.nuxt.com/docs/getting-started/configuration#experimentalnativesqlite
   content: {
-    experimental: { nativeSqlite: true },
+    experimental: { sqliteConnector: 'native' },
     // 废弃的 v2 配置
     // sources: {
     //   blog: {

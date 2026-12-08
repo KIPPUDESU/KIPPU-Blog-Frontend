@@ -1,39 +1,36 @@
 <template>
-    <div 
-    class="
-    transition-all duration-500 ease-in-out
-    flex relative items-center w-full h-32 mt-0
-    hover:scale-101 cursor-pointer overflow-hidden
-    shadow-lg hover:shadow-xl bg-gray-50"
-     :class="ChengeStore.PlaneOrSolid ? 
-     'rounded-none shadow-black/0' : 'rounded-lg shadow-black/20' "
-     @mouseenter="DescriptionOn"
-     @mouseleave="MouseLeave"
-     @mousemove="DescriptionOn">
-        <!-- 封面图片 -->
-        <div class="flex w-5/14 h-full overflow-hidden">
-          <img
-          :src="video.coverUrl || '/img/egusleep.png'"
-          alt="Video cover"
-          class="object-cover scale-110 z-30"
-          referrerpolicy="no-referrer"
-          />
-        </div>
-   
-        <!-- 视频信息 -->
-        <div class="flex flex-1 flex-col w-full h-full px-4 pb-4 justify-center relative">
-          <h2 
-          class="text-lg font-semibold text-gray-800 z-10">
-            {{ video.title }}
-          </h2>
-          <!-- 点击覆盖链接 -->
-          <a 
+    <div
+    class="relative flex min-w-0 flex-col overflow-hidden bg-gray-50 shadow-lg
+           transition-all duration-500 ease-in-out hover:scale-101 hover:shadow-xl"
+    :class="ChengeStore.PlaneOrSolid ?
+      'rounded-none shadow-black/0' : 'rounded-lg shadow-black/20'"
+    @pointerenter="DescriptionOn"
+    @pointermove="DescriptionOn"
+    @pointerleave="MouseLeave">
+        <a
           :href="video.url"
+          :aria-description="video.description"
           target="_blank"
           rel="noopener noreferrer"
-          class="absolute inset-0 z-20">
-          </a>
-        </div>
+          class="flex min-h-22 flex-1 items-stretch lg:min-h-32
+                 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500">
+          <div class="relative w-1/3 shrink-0 overflow-hidden lg:w-5/14">
+            <img
+              :src="video.coverUrl || '/img/egusleep.png'"
+              alt=""
+              class="absolute inset-0 h-full w-full object-cover scale-110"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+          <h2 class="min-w-0 self-center p-3 text-base leading-snug font-semibold wrap-anywhere text-gray-800
+                     lg:px-4 lg:pt-0 lg:pb-4 lg:text-lg">
+            {{ video.title }}
+          </h2>
+        </a>
+        <details v-if="video.description" class="video-description border-t border-gray-200 px-3 text-sm text-gray-600">
+          <summary class="content-center min-h-11 cursor-pointer">视频简介</summary>
+          <p class="pb-3 whitespace-pre-line wrap-anywhere">{{ video.description }}</p>
+        </details>
 
         <Teleport to="body">
             <div
@@ -41,7 +38,7 @@
                 v-if="isDescriptionVisible"
                 class="
                 fixed z-50 px-4 pt-1 rounded-xl shadow-lg text-md text-gray-800 
-                pointer-events-none max-w-sm break-words line-clamp-8
+                pointer-events-none max-w-[min(24rem,100vw)] wrap-anywhere line-clamp-8
                 transition-opacity duration-100 
                 bg-white/60 backdrop-blur-lg border border-white/30"
                 :style="{ top: descriptionY + 'px', left: descriptionX + 'px', opacity: isTooltipReady ? 1 : 0 }"
@@ -86,7 +83,12 @@ const MouseLeave = () => {
 }
 
 // 移步操作，更新简介盒子的位置
-const DescriptionOn = async (event: MouseEvent) => {
+const DescriptionOn = async (event: PointerEvent) => {
+  if (!props.video.description || event.pointerType !== 'mouse'
+      || !window.matchMedia('(width >= 64rem) and (hover: hover)').matches) {
+    MouseLeave()
+    return
+  }
   // 加载简介盒子
   isDescriptionVisible.value = true;
   // 等待DOM更新
@@ -118,10 +120,18 @@ const DescriptionOn = async (event: MouseEvent) => {
     newY = event.clientY - tooltipHeight - offset;
   }
 
-  descriptionX.value = newX;
-  descriptionY.value = newY;
+  descriptionX.value = Math.max(0, newX);
+  descriptionY.value = Math.max(0, newY);
 
   // 位置计算完毕，通过透明度设为可见
   isTooltipReady.value = true;
 }
 </script>
+
+<style scoped>
+@media (width >= 64rem) and (hover: hover) {
+  .video-description {
+    display: none;
+  }
+}
+</style>

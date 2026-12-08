@@ -2,9 +2,9 @@
 <div 
 class="
  transition-all duration-600 linear
- absolute z-20 -top-12 flex w-full justify-between"
+ pointer-events-none absolute z-20 -top-12 flex w-full justify-between"
 :class="ChengeStore.PlaneOrSolid ?
- 'lg:h-106 bg-gray-100':
+ 'h-[calc(100%+3rem)] bg-gray-100':
  'h-12 bg-gray-300/20'" 
  >
 </div>

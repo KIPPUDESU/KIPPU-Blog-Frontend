@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "tailwind-scrollbar-hide/v4";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --breakpoint-3xl: 120rem;
+  --container-site: 120rem;
+}
