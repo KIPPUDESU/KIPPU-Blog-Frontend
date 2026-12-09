@@ -1,8 +1,122 @@
 @import "tailwindcss";
 @import "tailwind-scrollbar-hide/v4";
 @plugin "@tailwindcss/typography";
+/* 页面进出场的类名写在 Nuxt 配置里 */
+@source "../../../nuxt.config.ts";
+
+/* 点击 KIPPU 后，组件用 flat: 切换到平面样式 */
+@custom-variant flat (&:where([data-surface="flat"], [data-surface="flat"] *));
+/* 宽屏配合鼠标时展开叠卡，窄屏和触屏共用紧凑排版 */
+@custom-variant desktop-hover (@media (width >= 64rem) and (hover: hover));
+@custom-variant compact-layout {
+  @media (width < 64rem) or (hover: none) { @slot; }
+}
 
 @theme {
   --breakpoint-3xl: 120rem;
   --container-site: 120rem;
+  /* 原版首页用灰白承托插画、浅粉勾纸边、浅蓝标导航与日期。文字深色也从同组颜色取值。 */
+  --color-canvas: #f5f4f6;
+  --color-paper: var(--color-white);
+  --color-ink: #343644;
+  --color-muted-ink: #626475;
+  --color-rule: #dad8e0;
+  --color-sakura: #f6cfe1;
+  --color-sky: #bdd8f5;
+  --color-action-ink: #466583;
+  --color-action-wash: #eff6fc;
+  --color-rose-ink: #80546b;
+  --color-rose-wash: #fbf0f5;
+}
+
+@media (width < 40rem) {
+  :root { --color-canvas: #fcfbfc; }
+}
+
+/* 纸面沿用文章卡的淡粉边。平面模式收起圆角、投影，把边线换成灰色。 */
+:root {
+  --paper-edge: color-mix(in srgb, var(--color-sakura) 50%, var(--color-rule));
+  --paper-radius: 0.625rem;
+  --panel-radius: 1rem;
+  --paper-shadow: 0 2px 5px rgb(52 54 68 / 0.06);
+  --panel-shadow: 0 7px 20px -10px rgb(52 54 68 / 0.22);
+}
+:root[data-surface="flat"] {
+  --color-canvas: var(--color-gray-100);
+  --paper-edge: var(--color-rule);
+  --paper-radius: 0rem;
+  --panel-radius: 0rem;
+  --paper-shadow: none;
+  --panel-shadow: none;
+}
+
+@layer utilities {
+  /* Markdown 正文：标题色条和行内代码统一跟随纸面配色 */
+  .prose.prose-blog {
+    --tw-prose-body: var(--color-ink);
+    --tw-prose-headings: var(--color-ink);
+    --tw-prose-links: var(--color-action-ink);
+  }
+  .prose-blog :is(h1, h2, h3) { @apply relative; }
+  .prose-blog :is(h1, h2, h3)::before {
+    @apply absolute inset-y-0 -left-3.5 w-1 rounded-[2px] bg-sakura content-[''] lg:-left-5;
+  }
+  .prose-blog h3::before { @apply bg-sky; }
+  .prose-blog :not(pre) > code {
+    @apply rounded-[min(.375rem,var(--paper-radius))] bg-rose-wash px-1.5 py-0.5 font-normal text-rose-ink;
+  }
+  .prose-blog :not(pre) > code::before, .prose-blog :not(pre) > code::after { content: ''; }
+}
+
+@layer components {
+  .paper-card, .paper-panel {
+    @apply rounded-(--paper-radius) border border-(--paper-edge) shadow-(--paper-shadow);
+  }
+  .paper-panel {
+    @apply rounded-(--panel-radius) bg-paper shadow-(--panel-shadow);
+  }
+  .paper-field {
+    @apply min-h-11 w-full rounded-(--paper-radius) border border-rule bg-gray-50 px-3.5 py-[.65rem] text-[1rem] text-ink;
+  }
+  .paper-field:focus {
+    @apply border-action-ink bg-paper;
+  }
+  .paper-button {
+    --button-ink: var(--color-action-ink);
+    --button-wash: var(--color-action-wash);
+    --button-edge: var(--color-sky);
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-(--paper-radius)
+      border border-(--button-edge) bg-(--button-wash) px-4 py-2 font-semibold text-(color:--button-ink) shadow-(--paper-shadow);
+  }
+  .paper-button:enabled:where(:not([aria-disabled="true"])):is(:hover, :active) {
+    background-color: color-mix(in srgb, var(--button-ink) 9%, var(--button-wash));
+    border-color: color-mix(in srgb, var(--button-ink) 55%, white);
+  }
+  .paper-button:disabled, .paper-button[aria-disabled="true"] {
+    @apply cursor-default border-rule bg-gray-50 text-muted-ink shadow-none;
+  }
+  .paper-link { @apply text-action-ink underline-offset-[.22em]; }
+  .paper-link:is(:hover, :focus-visible) { @apply underline; }
+  :is(.paper-button, .paper-link, .paper-field, .paper-focus):focus-visible {
+    @apply outline-2 outline-offset-2 outline-action-ink;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .paper-panel, .paper-card {
+      transition: border-radius 500ms ease-in-out, box-shadow 500ms ease-in-out, border-color 300ms, background-color 300ms, scale 500ms ease-in-out;
+    }
+    .paper-button, .paper-field {
+      transition: background-color 200ms, color 200ms, border-color 200ms, border-radius 500ms ease-in-out, box-shadow 500ms ease-in-out;
+    }
+  }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* 歌单入场和加载签名共用淡入，签名轮廓反向播放 */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

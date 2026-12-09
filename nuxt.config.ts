@@ -83,6 +83,13 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/jpg', href: '/egucool.jpg' }
       ]
     },
-    pageTransition: { name: 'page', mode: 'out-in' }
+    // 先淡出旧页面，再显示新页面
+    pageTransition: {
+      name: 'page', mode: 'out-in',
+      enterActiveClass: 'transition-all duration-500 ease-[ease]',
+      leaveActiveClass: 'transition-all duration-500 ease-[ease]',
+      enterFromClass: 'opacity-0 blur-[1rem]',
+      leaveToClass: 'opacity-0 blur-[1rem]',
+    }
   },
 })

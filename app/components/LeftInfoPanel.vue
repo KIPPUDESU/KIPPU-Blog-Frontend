@@ -1,26 +1,37 @@
 <template>
   <aside class="w-full min-w-0 lg:w-60 lg:shrink-0">
-    <div class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2.5 px-4 pt-4 min-[24rem]:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-4 sm:px-5 lg:sticky lg:top-[min(0px,calc(100dvh-46rem))] lg:flex lg:flex-col lg:pt-0 lg:pb-4">
+    <div class="
+      grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2.5 px-4 pt-4 pb-5
+      max-[24rem]:grid-cols-[auto_minmax(0,1fr)] sm:gap-x-4 sm:px-5
+      lg:sticky lg:top-[min(0px,calc(100dvh-46rem))] lg:flex lg:flex-col lg:pt-8 lg:pb-4
+    ">
       <!-- 头像 -->
-      <div
-        class="relative row-span-2 size-12 overflow-hidden rounded-full shadow-sm ring-2 ring-white transition-shadow duration-600 ease-in-out min-[24rem]:row-span-1 sm:size-20 sm:shadow-lg sm:ring-4 sm:ring-gray-300 lg:mt-8 lg:size-40"
-        :class="ChengeStore.PlaneOrSolid ? 'shadow-black/0' : 'shadow-black/20'"
-      >
-        <img
-          class="size-full object-cover transition-transform duration-600 ease-in-out hover:scale-110"
-          src="/img/egucool.jpg"
-          alt="切符的头像"
-        />
+      <div class="
+        group/portrait aspect-square w-12 overflow-hidden rounded-[50%] border-2 border-gray-300
+        shadow-[0_2px_4px_rgb(0_0_0/0.12)] flat:shadow-none max-[24rem]:row-span-2
+        motion-safe:transition-[border-radius,box-shadow] motion-safe:duration-600 motion-safe:ease-[ease-in-out]
+        sm:w-22 sm:border-4 sm:shadow-[0_7px_14px_-5px_rgb(0_0_0/0.24)] sm:flat:shadow-none lg:w-42
+      ">
+        <img src="/img/egucool.jpg" alt="切符的头像" class="
+          block size-full rounded-full object-cover motion-safe:transition-transform motion-safe:duration-300
+          motion-safe:ease-[ease-in-out] motion-safe:group-hover/portrait:[transform:scale(1.1)]
+        " />
       </div>
-      <!-- id 简介 -->
-      <div class="flex min-w-0 flex-col items-start lg:mt-2 lg:h-18 lg:w-50 lg:items-center lg:justify-center">
+      <!-- 昵称与简介 -->
+      <div class="lg:mt-1 lg:grid lg:min-h-18 lg:place-content-center lg:gap-0.5 lg:text-center">
         <span class="text-lg font-bold text-gray-800 sm:text-xl lg:text-2xl">切符</span>
-        <p class="text-xs font-medium text-slate-600 sm:text-base sm:font-extrabold sm:text-gray-600/80">もっと Elegant になりたい</p>
+        <p lang="ja" class="text-xs leading-relaxed font-medium text-muted-ink sm:text-base sm:font-extrabold sm:text-gray-600/80">もっと Elegant になりたい</p>
       </div>
       <!-- 联系方式 -->
-      <div class="profile-socials col-start-2 flex items-center min-[24rem]:col-start-3 lg:h-10 lg:w-40 lg:justify-between lg:px-4">
+      <div class="
+        flex items-center text-blue-400 max-[24rem]:col-start-2
+        lg:min-h-10 lg:w-40 lg:justify-between lg:px-3 lg:text-[color-mix(in_srgb,var(--color-blue-500)_56%,white)]
+      ">
         <a
-          class="flex size-11 items-center justify-center rounded text-blue-500/70 transition-colors duration-600 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-blue-500 lg:size-8 lg:text-blue-500/50"
+          class="
+            paper-focus grid size-11 place-items-center rounded-md hover:text-blue-500 lg:size-10
+            motion-safe:transition-[color] motion-safe:duration-300 motion-safe:ease-[ease-in-out]
+          "
           href="https://x.com/aKIPPUz"
           aria-label="X（Twitter）"
           target="_blank"
@@ -33,7 +44,7 @@
           viewBox="0 0 512 512"
           enable-background="new 0 0 512 512"
           xml:space="preserve"
-          class="size-6 fill-current lg:size-8">
+          class="size-5 fill-current sm:size-6 lg:size-8">
             <path d="M492,109.5c-17.4,7.7-36,12.9-55.6,15.3c20-12,35.4-31,42.6-53.6c-18.7,11.1-39.4,19.2-61.5,23.5
             C399.8,75.8,374.6,64,346.8,64c-53.5,0-96.8,43.4-96.8,96.9c0,7.6,0.8,15,2.5,22.1c-80.5-4-151.9-42.6-199.6-101.3
             c-8.3,14.3-13.1,31-13.1,48.7c0,33.6,17.2,63.3,43.2,80.7C67,210.7,52,206.3,39,199c0,0.4,0,0.8,0,1.2c0,47,33.4,86.1,77.7,95
@@ -44,7 +55,10 @@
           </svg>
         </a>
         <a
-          class="flex size-11 items-center justify-center rounded text-blue-500/70 transition-colors duration-600 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-blue-500 lg:size-8 lg:text-blue-500/50"
+          class="
+            paper-focus grid size-11 place-items-center rounded-md hover:text-blue-500 lg:size-10
+            motion-safe:transition-[color] motion-safe:duration-300 motion-safe:ease-[ease-in-out]
+          "
           href="https://t.me/aKIPPUDESUz"
           aria-label="Telegram"
           target="_blank"
@@ -54,13 +68,16 @@
           xmlns="http://www.w3.org/2000/svg"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           viewBox="0 0 480 512"
-          class="size-6 fill-current lg:size-8">
+          class="size-5 fill-current sm:size-6 lg:size-8">
             <path d="M446.7 98.6l-67.6 318.8c-5.1 22.5-18.4 28.1-37.3 17.5l-103-75.9l-49.7 47.8c-5.5 5.5-10.1 10.1-20.7 10.1l7.4-104.9l190.9-172.5c8.3-7.4-1.8-11.5-12.9-4.1L117.8 284L16.2 252.2c-22.1-6.9-22.5-22.1 4.6-32.7L418.2 66.4c18.4-6.9 34.5 4.1 28.5 32.2z" fill="currentColor">
             </path>
           </svg>
         </a>
         <a
-          class="flex size-11 items-center justify-center rounded text-blue-500/70 transition-colors duration-600 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-blue-500 lg:size-8 lg:text-blue-500/50"
+          class="
+            paper-focus grid size-11 place-items-center rounded-md hover:text-blue-500 lg:size-10
+            motion-safe:transition-[color] motion-safe:duration-300 motion-safe:ease-[ease-in-out]
+          "
           href="https://discord.gg/F22fCZtr"
           aria-label="Discord"
           target="_blank"
@@ -70,7 +87,7 @@
           xmlns="http://www.w3.org/2000/svg"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           viewBox="0 0 24 24"
-          class="size-6 fill-current lg:size-8"
+          class="size-5 fill-current sm:size-6 lg:size-8"
           >
             <path d="M19.27 5.33C17.94 4.71 16.5 4.26 15 4a.09.09 0 0 0-.07.03c-.18.33-.39.76-.53 1.09a16.09 16.09 0 0 0-4.8 0c-.14-.34-.35-.76-.54-1.09c-.01-.02-.04-.03-.07-.03c-1.5.26-2.93.71-4.27 1.33c-.01 0-.02.01-.03.02c-2.72 4.07-3.47 8.03-3.1 11.95c0 .02.01.04.03.05c1.8 1.32 3.53 2.12 5.24 2.65c.03.01.06 0 .07-.02c.4-.55.76-1.13 1.07-1.74c.02-.04 0-.08-.04-.09c-.57-.22-1.11-.48-1.64-.78c-.04-.02-.04-.08-.01-.11c.11-.08.22-.17.33-.25c.02-.02.05-.02.07-.01c3.44 1.57 7.15 1.57 10.55 0c.02-.01.05-.01.07.01c.11.09.22.17.33.26c.04.03.04.09-.01.11c-.52.31-1.07.56-1.64-.78c-.04.01-.05.06-.04.09c.32.61.68 1.19 1.07 1.74c.03.01.06.02.09.01c1.72-.53 3.45-1.33 5.25-2.65c.02-.01.03-.03.03-.05c.44-4.53-.73-8.46-3.1-11.95c-.01-.01-.02-.02-.04-.02zM8.52 14.91c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.84 2.12-1.89 2.12zm6.97 0c-1.03 0-1.89-.95-1.89-2.12s.84-2.12 1.89-2.12c1.06 0 1.9.96 1.89 2.12c0 1.17-.83 2.12-1.89 2.12z" fill="currentColor">
             </path>
@@ -81,19 +98,32 @@
       <!-- 分类 -->
       <nav
         aria-label="主页栏目"
-        class="profile-nav col-span-full mt-3 grid w-full grid-cols-3 overflow-hidden transition-all duration-600 ease-in-out sm:grid-cols-6 sm:bg-gradient-to-bl sm:from-gray-50 sm:to-white lg:mt-4 lg:h-96 lg:w-40 lg:grid-cols-1"
-        :class="ChengeStore.PlaneOrSolid ? 'rounded-none shadow-none' : 'sm:rounded-xl sm:shadow-lg'"
+        class="
+          col-span-full mt-3 grid grid-cols-3 border-t border-rule
+          motion-safe:transition-[border-radius,box-shadow] motion-safe:duration-600 motion-safe:ease-[ease-in-out]
+          sm:grid-cols-6 sm:overflow-hidden sm:rounded-xl sm:border-0 sm:shadow-lg
+          sm:bg-[linear-gradient(to_bottom_left,var(--color-gray-50),white)] sm:flat:rounded-none sm:flat:shadow-none
+          lg:mt-4 lg:w-40 lg:grid-cols-[1fr]
+        "
       >
         <button
           v-for="item in categories"
           :key="item.compName"
           type="button"
           :aria-pressed="activeItemName === item.compName"
-          class="flex min-h-11 items-center justify-center gap-1 whitespace-nowrap px-1 text-sm font-bold cursor-pointer transition-all duration-300 ease-in-out hover:bg-blue-300/10 hover:text-blue-500 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 active:scale-95 lg:justify-start lg:gap-3 lg:px-6 lg:text-base lg:hover:scale-110"
-          :class="activeItemName === item.compName ? 'bg-blue-50 text-blue-600 lg:scale-110 lg:bg-transparent lg:text-blue-500' : 'text-blue-500/75 lg:text-blue-300'"
-          @click="onChangeClass(item.compName)"
+          class="
+            paper-focus flex min-h-11 cursor-pointer items-center justify-center gap-[0.35em]
+            rounded-(--paper-radius) text-[0.875rem] font-[550] whitespace-nowrap text-action-ink
+            hover:bg-action-wash hover:text-blue-700 focus-visible:-outline-offset-2
+            aria-pressed:bg-action-wash aria-pressed:font-bold aria-pressed:text-blue-700
+            motion-safe:transition-[transform,background-color,color] motion-safe:duration-300 motion-safe:ease-[ease-in-out]
+            lg:min-h-16 lg:justify-start lg:gap-3 lg:px-6 lg:text-[1rem] lg:font-bold lg:text-blue-300
+            lg:hover:text-blue-500 lg:aria-pressed:bg-transparent lg:aria-pressed:text-blue-500
+            lg:motion-safe:hover:[transform:scale(1.1)] lg:motion-safe:aria-pressed:[transform:scale(1.1)]
+          "
+          @click="emit('change-class', item.compName)"
         >
-          <span class="w-4 shrink-0 lg:w-3/16" aria-hidden="true" v-html="item.svg"></span>
+          <span class="w-4 flex-none lg:w-5.25" aria-hidden="true" v-html="item.svg"></span>
           <span>{{ item.label }}</span>
         </button>
       </nav>
@@ -101,36 +131,10 @@
   </aside>
 </template>
 
-<style scoped>
-@media (width < 40rem) {
-  .profile-socials svg { width: 1.125rem; height: 1.125rem; }
-  .profile-socials a { color: #62769e; }
-  .profile-nav { border-block-start: 1px solid #dce1eb; }
-  .profile-nav button { color: #55637c; font-weight: 500; }
-  .profile-nav button[aria-pressed="true"] {
-    background: #eaf0fb;
-    border-radius: 0.4rem;
-    color: #355887;
-    font-weight: 650;
-  }
-}
-</style>
-
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@100..900&display=swap');
-
-.bebas-neue-regular {
-  font-family: "Bebas Neue", sans-serif;
-  font-weight: 400;
-  font-style: normal;
-}
-</style>
 
 <script setup lang="ts">
-import { useTestStore, ref } from '#imports'
-const ChengeStore = useTestStore()
-
-const emit = defineEmits(['change-class'])
+defineProps<{ activeItemName: string }>()
+const emit = defineEmits<{ 'change-class': [section: string] }>()
 
 const categories = [
   { label: '文章列表',
@@ -195,11 +199,4 @@ const categories = [
     </svg>` },
 ]
 
-function onChangeClass(compName: string) {
-  emit('change-class', compName)
-  activeItemName.value = compName
-}
-
-// 创建一个用来存储当前点击的分类组件名称的变量
-const activeItemName = ref('ArticlesList')
 </script>

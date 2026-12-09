@@ -1,16 +1,20 @@
 <template>
-  <div
-    class="min-w-0 w-full pl-4 pr-2 font-bold text-black/60 transition-all duration-600 ease-in-out sm:pl-8 lg:mt-4 lg:h-full lg:pl-14 xl:pl-18 2xl:mt-0 2xl:pl-0"
-    :class="ChengeStore.PlaneOrSolid ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'"
-    :aria-hidden="!ChengeStore.PlaneOrSolid"
-  >
-    <p class="text-[clamp(1rem,4.3vw,4.5rem)] leading-tight whitespace-nowrap lg:text-[clamp(2rem,6vw,4.5rem)]">ターゲット は</p>
-    <div class="my-1 h-0.5 w-full max-w-180 rounded-md bg-black/50 sm:h-1 lg:my-0 lg:w-[min(100%,40vw)]"></div>
-    <p class="text-[clamp(1.25rem,4.8vw,5.25rem)] leading-tight lg:whitespace-nowrap lg:text-[clamp(2.25rem,4.5vw,5.25rem)] 2xl:text-[clamp(2.25rem,5vw,5.25rem)]">Full Stack Developer</p>
+  <!-- 左侧标题和中割线，整组从上面落下来 -->
+  <div class="target-window @container pointer-events-none absolute inset-0 z-2 overflow-clip" :aria-hidden="!store.PlaneOrSolid">
+    <div class="target flex h-full flex-col justify-end pb-0.5 font-bold leading-[1.2] text-black/60
+                max-sm:translate-y-[calc((var(--title-entry)-1)*100%)]
+                sm:-translate-y-full sm:flat:translate-y-0 sm:justify-center sm:pb-0
+                sm:motion-safe:transition-transform sm:motion-safe:duration-600 sm:motion-safe:ease-in-out">
+      <p lang="ja"
+         class="max-sm:mb-1 max-sm:w-fit max-sm:border-b max-sm:border-rule max-sm:pb-0.5
+                max-sm:text-[clamp(.75rem,7cqi,.875rem)] max-sm:text-muted-ink
+                sm:w-[min(100%,40vw,45rem)] sm:border-b-4 sm:border-black/50 sm:text-[clamp(1.875rem,11cqi,4.5rem)]">ターゲット は</p>
+      <p class="tracking-[-.025em] max-sm:text-[clamp(1rem,9cqi,1.3rem)] max-sm:text-ink
+                sm:text-[clamp(1.5rem,10cqi,5.25rem)]">Full Stack Developer</p>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useTestStore } from '#imports'
-const ChengeStore = useTestStore()
+const store = useTestStore()
 </script>

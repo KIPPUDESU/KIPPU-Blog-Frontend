@@ -7,6 +7,8 @@ import { ref } from 'vue'
 
 const nuxtApp = useNuxtApp()
 const isLoading = ref(true)
+const theme = useTestStore()
+useHead(() => ({ htmlAttrs: { 'data-surface': theme.PlaneOrSolid ? 'flat' : 'solid' } }))
 
 nuxtApp.hook('page:start', () => {
   isLoading.value = true;
@@ -24,9 +26,12 @@ nuxtApp.hook('page:finish', () => {
 
 
 <template>
-  <div class="">
-    <!-- 使用 Vue 的 Transition 组件来包裹遮罩层，以实现平滑的淡入淡出 -->
-    <Transition name="fade">
+  <div>
+    <!-- 加载遮罩的淡入淡出 -->
+    <Transition
+      enter-active-class="transition-opacity duration-500 ease-[ease-in-out]"
+      leave-active-class="transition-opacity duration-500 ease-[ease-in-out]"
+      enter-from-class="opacity-0" leave-to-class="opacity-0">
       <TransitionCover v-show="isLoading" />
     </Transition>
     <NuxtLayout>
@@ -34,26 +39,3 @@ nuxtApp.hook('page:finish', () => {
     </NuxtLayout>
   </div>
 </template>
-
-<style>
-/* 为 TransitionCover 的淡入淡出效果定义 CSS */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.5s ease-in-out;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-.page-enter-active,
-.page-leave-active {
-  transition: all 0.5s;
-}
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
-  filter: blur(1rem);
-}
-</style>

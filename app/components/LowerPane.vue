@@ -1,72 +1,86 @@
 <template>
   <!-- 下层容器 -->
   <div class="
-  stack-pane relative flex min-w-0 w-full bottom-0 px-[40px] my-4 lg:h-116 2xl:h-140
-  items-center justify-center perspective-1000 lg:overflow-x-clip">
-    <!-- stack div -->
+    relative bottom-0 my-4 flex w-full min-w-0 items-center justify-center px-[clamp(0.75rem,3vw,2.5rem)] max-sm:px-4
+    lg:overflow-x-clip desktop-hover:h-116 desktop-hover:px-10 desktop-hover:perspective-1000
+    desktop-hover:2xl:h-140">
+    <!-- 技术栈纸面 -->
     <div 
-    class="stack-surface flex h-9/10 min-w-0 w-full shadow-black/20"
-    :class="ChengeStore.PlaneOrSolid ?
-    'shadow-none rounded-none' : 'shadow-lg rounded-2xl'"
+      class="flex w-full min-w-0 rounded-2xl shadow-lg sm:shadow-black/20 flat:rounded-none flat:shadow-none desktop-hover:h-9/10
+             max-sm:overflow-clip max-sm:rounded-t-2xl max-sm:rounded-b-lg max-sm:border
+             max-sm:border-[color-mix(in_srgb,var(--color-rule)_75%,var(--color-action-ink))] max-sm:shadow-(--panel-shadow)
+             max-sm:flat:rounded-none max-sm:flat:border-rule max-sm:flat:shadow-none
+             max-sm:motion-safe:transition-[border-color,border-radius,box-shadow] max-sm:duration-600"
     >
-      <!-- stack -->
+      <!-- 手机上条带压住立绘下沿，技术牌从下方接连经过 -->
       <div class="
-      stack-frame flex h-full w-full justify-between
-      [clip-path:inset(0_0_0_-2rem)]">
+        grid h-full w-full grid-cols-2 justify-between overflow-hidden bg-white sm:rounded-[inherit]
+        max-sm:isolate max-sm:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] max-sm:[--inset:clamp(.875rem,4.4vw,1.35rem)]
+        max-sm:bg-[radial-gradient(ellipse_at_right_top,var(--color-action-wash),white_72%)]
+        desktop-hover:flex desktop-hover:overflow-visible desktop-hover:rounded-none desktop-hover:bg-transparent
+        desktop-hover:[clip-path:inset(0_0_0_-2rem)]">
         <!-- 左侧卡片 -->
         <div class="
-        transition-all duration-600 ease-in-out
-        stack-panel relative flex h-full w-70 group
-        bg-white"
-        :class="ChengeStore.PlaneOrSolid ?
-        'shadow-[4px_0_10px_rgba(0,0,0,0)] rounded-l-none' : 'shadow-[4px_0_10px_rgba(0,0,0,0.2)] rounded-l-2xl' ">
+          group contents rounded-l-2xl bg-white shadow-[4px_0_10px_rgba(0,0,0,0.2)]
+          flat:rounded-l-none flat:shadow-[4px_0_10px_transparent] transition-all duration-600 ease-in-out
+          desktop-hover:relative desktop-hover:flex desktop-hover:h-full desktop-hover:w-70">
           <!-- 介绍句 -->
           <div class="
-          stack-copy absolute bottom-0 left-0 w-full h-1/4 px-2 py-5">
+            col-span-full row-start-3 w-full max-sm:contents min-[36rem]:col-span-1
+            desktop-hover:absolute desktop-hover:bottom-0 desktop-hover:left-0 desktop-hover:h-1/4
+            desktop-hover:px-2 desktop-hover:py-5">
             <!-- 标签 -->
             <div 
             class="
-            transition-all duration-600 ease-in-out
-            stack-label absolute flex left-0 -top-4 w-full h-8 px-2
-            items-center gap-1 bg-gray-600 group-hover:bg-blue-400">
-              <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              xmlns:xlink="http://www.w3.org/1999/xlink" 
-              viewBox="0 0 24 24"
-              class="
-              w-4 h-4 text-white">
-                <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.71L11 12.41V7h2v4.59l3.71 3.71l-1.42 1.41z" fill="currentColor">
-                </path>
-              </svg>
-              <span class="text-[14px] text-white font-medium">Dev-All the time</span>
-              <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              xmlns:xlink="http://www.w3.org/1999/xlink" 
-              viewBox="0 0 16 16"
-              class="w-4 h-4 text-white"><g fill="none">
-                <path d="M7.541 3.948a3.25 3.25 0 0 0-4.595-.012a3.25 3.25 0 0 0 .012 4.595l4.707 4.708a.5.5 0 0 0 .707 0l4.683-4.68a3.25 3.25 0 0 0-.012-4.594a3.252 3.252 0 0 0-4.601-.012l-.447.448l-.454-.453z" fill="currentColor">
-                </path></g>
-              </svg>
-              <span class="text-[14px] text-white font-medium">Interest-based</span>
+              flex w-full flex-wrap items-center gap-1 bg-muted-ink px-4 py-[0.35rem]
+              transition-all duration-600 ease-in-out group-hover:bg-action-ink
+              max-sm:z-1 max-sm:col-span-full max-sm:row-start-3 max-sm:gap-x-[clamp(.375rem,2.5vw,.875rem)] max-sm:ps-(--inset) max-sm:pe-1 max-sm:py-0
+              max-sm:min-h-8 max-sm:text-white
+              sm:max-md:py-0 sm:max-md:ps-2 sm:max-md:pe-1
+              desktop-hover:absolute desktop-hover:-top-4 desktop-hover:left-0
+              desktop-hover:h-8 desktop-hover:flex-nowrap desktop-hover:px-2 desktop-hover:py-0">
+              <span class="inline-flex items-center gap-1">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" class="size-4 text-white max-sm:size-3.5">
+                  <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm3.3 14.71L11 12.41V7h2v4.59l3.71 3.71l-1.42 1.41z"/>
+                </svg>
+                <span class="text-[14px] font-medium text-white max-sm:text-[clamp(.71875rem,3.3vw,.875rem)]">Dev-All the time</span>
+              </span>
+              <span class="inline-flex items-center gap-1">
+                <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor" class="size-4 text-white max-sm:size-3.5">
+                  <path d="M7.541 3.948a3.25 3.25 0 0 0-4.595-.012a3.25 3.25 0 0 0 .012 4.595l4.707 4.708a.5.5 0 0 0 .707 0l4.683-4.68a3.25 3.25 0 0 0-.012-4.594a3.252 3.252 0 0 0-4.601-.012l-.447.448l-.454-.453z"/>
+                </svg>
+                <span class="text-[14px] font-medium text-white max-sm:text-[clamp(.71875rem,3.3vw,.875rem)]">Interest-based</span>
+              </span>
+              <button type="button" aria-controls="stack-track" :aria-label="stackPaused ? '继续滚动技术牌' : '暂停滚动技术牌'"
+                      class="ms-auto grid min-h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-sm text-white/90
+                             hover:text-white focus-visible:outline-2 focus-visible:outline-white motion-reduce:hidden desktop-hover:hidden"
+                      @click="stackPaused = !stackPaused">
+                <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor" class="size-3.5">
+                  <path v-if="stackPaused" d="M4 2.5v11l9-5.5z"/>
+                  <path v-else d="M3.5 2.5H7v11H3.5zm5.5 0h3.5v11H9z"/>
+                </svg>
+              </button>
             </div>
             <!-- 介绍句 -->
-            <div class="stack-caption text-[18px] text-black/60 font-medium">
-              <p>Tech stack ignites innovation</p>
-              <p>at the slightest whisper</p>
-            </div>
+            <p class="px-4 py-2 text-[1rem] font-medium text-muted-ink desktop-hover:p-0 desktop-hover:text-[18px]
+                      max-sm:col-span-full max-sm:row-start-4 max-sm:px-(--inset) max-sm:py-2.5
+                      max-sm:text-[clamp(.8125rem,3.4vw,.9375rem)] max-sm:leading-snug">
+              <span class="inline-block">Tech stack ignites innovation</span> <br class="max-sm:hidden"><span class="inline-block">at the slightest whisper</span>
+            </p>
           </div>
           <!-- 悬浮透明层 -->
           <div class="
-          transition-all duration-600 ease-in-out
-          stack-reveal absolute h-full w-full
-          hover:w-380">
+            contents transition-all duration-600 ease-in-out
+            desktop-hover:absolute desktop-hover:block desktop-hover:h-full desktop-hover:w-full desktop-hover:hover:w-380">
               <!-- 主题句 -->
-              <div role="heading" aria-level="2"
+              <div role="heading" aria-level="2" aria-label="Technology Stack"
               class="
-              transition-all duration-600 ease-in-out
-              stack-title flex flex-col px-2 pt-1 w-full h-1/3
-              text-[40px] text-black/70 font-bold
-              group-hover:text-blue-400
+                col-start-1 row-start-1 flex w-full flex-col self-end pt-4 pl-4
+                text-[clamp(1.5rem,4.8vw,2.5rem)] leading-[1.15] font-bold text-ink
+                transition-all duration-600 ease-in-out group-hover:text-action-ink
+                max-sm:z-1 max-sm:ps-(--inset) max-sm:pt-(--inset) max-sm:text-[clamp(1.6rem,7.4vw,2.375rem)]
+                max-sm:leading-none max-sm:tracking-[-.045em] max-sm:group-hover:text-ink
+                desktop-hover:h-1/3 desktop-hover:px-2 desktop-hover:pt-1 desktop-hover:text-[40px] desktop-hover:leading-normal
               ">
                 <!-- 上面那行字 -->
                 <span>Technology</span>
@@ -75,18 +89,18 @@
                   <span>Stack</span>
                   <!-- 箭头 -->
                   <div 
-                  class="relative w-12 h-12 overflow-hidden">
+                  aria-hidden="true" class="relative size-8 overflow-hidden desktop-hover:size-12">
                     <div 
                     class="
                     transition-all duration-600 ease-in-out
-                    absolute flex -left-full w-24 h-full text-black/70
-                    group-hover:left-0 group-hover:text-blue-400
+                    absolute -left-full flex h-full w-16 text-ink desktop-hover:w-24
+                    group-hover:left-0 group-hover:text-action-ink
                     ">
                     <svg 
                     xmlns="http://www.w3.org/2000/svg" 
                     xmlns:xlink="http://www.w3.org/1999/xlink" 
                     viewBox="0 0 24 24"
-                    class="w-12 h-12">
+                    class="size-8 desktop-hover:size-12">
                       <path d="M5 13h11.17l-4.88 4.88c-.39.39-.39 1.03 0 1.42c.39.39 1.02.39 1.41 0l6.59-6.59a.996.996 0 0 0 0-1.41l-6.58-6.6a.996.996 0 1 0-1.41 1.41L16.17 11H5c-.55 0-1 .45-1 1s.45 1 1 1z" fill="currentColor">
                       </path>
                     </svg>
@@ -94,7 +108,7 @@
                     xmlns="http://www.w3.org/2000/svg" 
                     xmlns:xlink="http://www.w3.org/1999/xlink" 
                     viewBox="0 0 24 24"
-                    class="w-12 h-12">
+                    class="size-8 desktop-hover:size-12">
                       <path d="M5 13h11.17l-4.88 4.88c-.39.39-.39 1.03 0 1.42c.39.39 1.02.39 1.41 0l6.59-6.59a.996.996 0 0 0 0-1.41l-6.58-6.6a.996.996 0 1 0-1.41 1.41L16.17 11H5c-.55 0-1 .45-1 1s.45 1 1 1z" fill="currentColor">
                       </path>
                     </svg>
@@ -105,49 +119,73 @@
 
                 <!-- 隐藏字 -->
                 <div class="
-                transition-all duration-600 ease-in-out
-                stack-note absolute top-5/12 left-2 z-0 text-[20px] font-bold
-                group-hover:top-4/12  group-hover:text-[32px]"> 
+                  col-start-1 row-start-2 z-0 px-4 pt-[0.6rem] pb-4 text-[0.875rem] font-bold text-muted-ink
+                  max-sm:self-start max-sm:ps-(--inset) max-sm:pe-1 max-sm:leading-snug
+                  transition-all duration-600 ease-in-out desktop-hover:absolute desktop-hover:top-5/12
+                  desktop-hover:left-2 desktop-hover:p-0 desktop-hover:text-[20px] desktop-hover:text-inherit
+                  desktop-hover:group-hover:top-4/12 desktop-hover:group-hover:text-[32px]">
                   <p>You’ve finally <br>
                     noticed me</p>
                 </div>
-              <!-- 卡片 -->
-              <!-- 288与文章外层容器一致 -->
-              <div tabindex="0" role="region" aria-label="Technology Stack" class="stack-track scrollbar-hide
-              transition-all duration-600 ease-in-out
-              absolute left-0 group-hover:left-70 top-3/10 w-90 h-1/2 z-40
-              group-hover:top-0 group-hover:w-288 group-hover:h-full
-              group-hover:overflow-hidden">
+              <!-- 技术卡片轨道 -->
+              <div id="stack-track" tabindex="0" role="region" aria-label="Technology Stack" class="
+                group/track stack-track paper-focus scrollbar-hide @container col-span-full row-start-4 z-40 min-w-0
+                overflow-clip bg-[#eff6ff] focus-visible:-outline-offset-2 [--overlap:clamp(.625rem,2vw,.875rem)]
+                max-sm:row-start-5 max-sm:border-t max-sm:border-sky/55 max-sm:bg-action-wash
+                max-sm:flat:border-rule max-sm:flat:bg-paper
+                transition-all duration-600 ease-in-out
+                desktop-hover:absolute desktop-hover:top-3/10 desktop-hover:left-0 desktop-hover:h-1/2 desktop-hover:w-90
+                desktop-hover:[container-type:normal] desktop-hover:overflow-visible desktop-hover:bg-transparent
+                desktop-hover:group-hover:top-0 desktop-hover:group-hover:left-70 desktop-hover:group-hover:h-full
+                desktop-hover:group-hover:w-288 desktop-hover:group-hover:overflow-hidden
+                desktop-hover:focus-visible:top-0 desktop-hover:focus-visible:left-70 desktop-hover:focus-visible:z-50
+                desktop-hover:focus-visible:h-full desktop-hover:focus-visible:w-[min(72rem,calc(100vw-22.5rem))]
+                desktop-hover:focus-visible:overflow-x-auto desktop-hover:focus-visible:overscroll-x-contain
+                desktop-hover:focus-visible:bg-[#eff6ff]">
                 <!-- 动画容器 -->
                 <div 
-                :style="{ '--marquee-width': ShellWidth }"
+                :style="{ '--desktop-width': ShellWidth, '--stack-play-state': stackPaused ? 'paused' : 'running' }"
                 class="
-                animate-marquee transition-all duration-600 ease-in-out
-                group-hover:w-max h-full flex items-center">
-                  <!-- 套壳，计算长度 -->
-                  <!-- 卡片展开后w-38, + 1 边距，于是卡片右侧距离容器 39 -->
-                  <!-- 第二个卡片左侧距离容器 32，第一张右侧与第二张左侧重合部分 39 - 32 = 7 -->
-                  <!-- 最后一张卡片 lfet-280，于是套壳的宽度是 280 + 38 -7 -->
-                  <!-- 为了保证第二个套壳内的第一张卡片与第一个套壳最后一张重合部分为 7 -->
-                  <!-- 考虑到第二个套壳内第一张卡片与套壳左侧也有 1 边距，于是削减第一个套壳 1 点的宽度 -->
-                  <!-- 最终结果 342 + 38 - ( 7 + 1 ) = w-372 -->
-                  <!-- 也就是 lastLeft + cardW - ( overLap + margin ) -->
-                  <!-- 后续添加卡片都如此计算 -->
+                  animate-marquee flex h-full w-max items-center transition-all duration-600 ease-in-out
+                  [--stack-offset:calc(-1*var(--overlap)-1rem)] compact-layout:motion-reduce:w-full
+                  desktop-hover:[--stack-offset:0px] desktop-hover:[--marquee-width:var(--desktop-width)] desktop-hover:w-auto desktop-hover:backface-hidden
+                  desktop-hover:group-hover:w-max desktop-hover:group-focus-visible/track:w-max">
+                  <!-- 第二组卡片接住第一组，循环滚动时首尾相接。 -->
                   <div
                     v-for="copy in 2"
                     :key="copy"
                     :aria-hidden="copy === 2 ? true : undefined"
-                    class="stack-shell w-(--marquee-width) transition-all duration-600 ease-in-out
-                      group-hover:relative group-hover:h-full">
+                    class="
+                      flex w-max shrink-0 sm:py-3.5
+                      compact-layout:motion-reduce:grid compact-layout:motion-reduce:w-full
+                      compact-layout:motion-reduce:grid-cols-[repeat(auto-fit,minmax(4.5rem,1fr))]
+                      compact-layout:motion-reduce:justify-items-center compact-layout:motion-reduce:gap-2 compact-layout:motion-reduce:px-3
+                      sm:compact-layout:motion-reduce:py-3
+                      compact-layout:motion-reduce:aria-hidden:hidden
+                      transition-all duration-600 ease-in-out
+                      desktop-hover:block desktop-hover:w-(--marquee-width) desktop-hover:p-0 desktop-hover:aria-hidden:block
+                      desktop-hover:group-hover:relative desktop-hover:group-hover:h-full
+                      desktop-hover:group-focus-visible/track:flex desktop-hover:group-focus-visible/track:h-full
+                      desktop-hover:group-focus-visible/track:w-auto desktop-hover:group-focus-visible/track:items-center
+                      desktop-hover:group-focus-visible/track:gap-4 desktop-hover:group-focus-visible/track:px-4
+                      desktop-hover:group-focus-visible/track:aria-hidden:hidden">
                     <div
                       v-for="card in cards"
                       :key="card.src"
-                      class="stack-card transition-all duration-600 ease-in-out transform transform-gpu transform-style-3d
-                        absolute flex top-1 w-24 h-32 z-50
-                        group-hover:top-4/20 group-hover:w-38 group-hover:h-14/24
-                        bg-white items-center justify-center
-                        group-hover:bg-white/80 group-hover:-rotate-y-0 group-hover:rotate-x-0 group-hover:-rotate-0
-                        rounded-lg shadow-lg"
+                      class="
+                        z-50 -me-(--overlap) flex aspect-[4/5] w-[max(11cqi,clamp(4.5rem,13vw,7rem))] shrink-0 items-center justify-center
+                        rounded-lg bg-white shadow-[0_2px_6px_rgb(0_0_0/0.1)] transition-all duration-600 ease-in-out
+                        transform-none group-hover:bg-white/80 group-hover:rotate-0
+                        max-sm:motion-reduce:transition-none
+                        compact-layout:motion-reduce:me-0 compact-layout:motion-reduce:w-full compact-layout:motion-reduce:max-w-24
+                        compact-layout:rotate-0
+                        desktop-hover:absolute desktop-hover:top-1 desktop-hover:me-0 desktop-hover:h-32 desktop-hover:w-24 desktop-hover:aspect-auto
+                        desktop-hover:transform-gpu desktop-hover:backface-hidden desktop-hover:shadow-lg
+                        desktop-hover:group-hover:top-4/20 desktop-hover:group-hover:h-14/24 desktop-hover:group-hover:w-38
+                        desktop-hover:group-hover:rotate-x-0 desktop-hover:group-hover:rotate-y-0
+                        desktop-hover:group-focus-visible/track:static desktop-hover:group-focus-visible/track:w-38
+                        desktop-hover:group-focus-visible/track:h-3/5 desktop-hover:group-focus-visible/track:transform-none
+                        desktop-hover:group-focus-visible/track:rotate-0"
                       :class="[card.shadowClass, card.initClass, card.leftClass, card.hoverClass]">
                       <img :src="card.src" :alt="card.name" />
                     </div>
@@ -159,13 +197,28 @@
         <!-- 插图 -->
         <div 
           class="
-          transition-all duration-600 ease-in-out
-          stack-art flex flex-1 relative h-full justify-center
-          overflow-hidden bg-blue-100/20"
-          :class="ChengeStore.PlaneOrSolid? 'rounded-none' : 'rounded-2xl'"
+            relative col-start-2 row-span-2 row-start-1 flex min-h-32 flex-1 justify-center overflow-hidden bg-action-wash
+            max-sm:row-[1/3] max-sm:-ms-4 max-sm:min-h-[clamp(9.5rem,37vw,11.5rem)] max-sm:bg-transparent
+            max-sm:mask-[linear-gradient(to_right,transparent,black_5%)]
+            transition-all duration-600 ease-in-out sm:row-[1/4]
+            desktop-hover:h-full desktop-hover:min-h-0 desktop-hover:rounded-2xl desktop-hover:flat:rounded-none"
         >
-            <img class="absolute z-0  lg:w-10/12 2xl:w-6/12 -top-30" src="/img/egubule.png" alt="">
-            <img class="absolute z-40 lg:w-10/12 2xl:w-6/12 -top-30" src="/img/egubuleindex.png" alt="">
+            <!-- 近景给眼睛和发顶留位置，条带在肩膀下收边 -->
+            <picture class="contents">
+              <source media="(width < 64rem), (hover: none)" srcset="/img/egubule-mobile.webp" width="1000" height="651">
+              <img class="absolute inset-0 z-0 size-full object-contain compact-layout:object-cover compact-layout:object-[55%_35%]
+                          compact-layout:lg:mx-auto compact-layout:lg:w-auto compact-layout:lg:object-contain
+                          compact-layout:lg:mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]
+                          desktop-hover:inset-auto desktop-hover:-top-30 desktop-hover:h-auto desktop-hover:w-10/12 desktop-hover:2xl:w-6/12"
+                   src="/img/egubule.png" width="1594" height="1773" alt="" loading="lazy">
+            </picture>
+            <!-- 桌面展开时技术牌从人物后面经过 -->
+            <picture class="contents">
+              <source media="(width < 64rem), (hover: none)" srcset="/img/egubule-mobile.webp" width="1000" height="651">
+              <img class="absolute inset-0 z-40 size-full object-contain compact-layout:hidden
+                          desktop-hover:inset-auto desktop-hover:-top-30 desktop-hover:h-auto desktop-hover:w-10/12 desktop-hover:2xl:w-6/12"
+                   src="/img/egubuleindex.png" width="1594" height="1773" alt="" loading="lazy">
+            </picture>
         </div>
       </div>
     </div>
@@ -174,15 +227,15 @@
 
 <script setup lang="ts">
 import { ref, computed } from 'vue'
-import { useTestStore } from '#imports'
-const ChengeStore = useTestStore()
+
+const stackPaused = ref(false)
 
 // 卡片数据
 const cards = ref([
   {
     name: 'HTML',
     src: '/img/html.png',
-    shadowClass: 'shadow-black/20 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/20 desktop-hover:group-hover:shadow-black/0',
     initClass: '-rotate-y-8 rotate-x-8 -rotate-6',
     leftClass: 'left-[-0.5rem]',
     hoverClass: 'group-hover:left-[0.25rem]',
@@ -190,7 +243,7 @@ const cards = ref([
   {
     name: 'CSS',
     src: '/img/CSS3.png',
-    shadowClass: 'shadow-black/20 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/20 desktop-hover:group-hover:shadow-black/0',
     initClass: '-rotate-y-4 -rotate-x-4 rotate-4',
     leftClass: 'left-[2rem]',
     hoverClass: 'group-hover:left-[8rem]',
@@ -198,7 +251,7 @@ const cards = ref([
   {
     name: 'JavaScript',
     src: '/img/JavaScript.png',
-    shadowClass: 'shadow-black/20 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/20 desktop-hover:group-hover:shadow-black/0',
     initClass: '-rotate-y-20 -rotate-x-8 -rotate-4',
     leftClass: 'left-[4.5rem]',
     hoverClass: 'group-hover:left-[15.75rem]',
@@ -206,7 +259,7 @@ const cards = ref([
   {
     name: 'TypeScript',
     src: '/img/typescript.png',
-    shadowClass: 'shadow-black/20 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/20 desktop-hover:group-hover:shadow-black/0',
     initClass: 'rotate-y-8 rotate-x-4 rotate-4',
     leftClass: 'left-[7rem]',
     hoverClass: 'group-hover:left-[23.5rem]',
@@ -214,7 +267,7 @@ const cards = ref([
   {
     name: 'Vue',
     src: '/img/Vue.png',
-    shadowClass: 'shadow-black/20 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/20 desktop-hover:group-hover:shadow-black/0',
     initClass: '-rotate-y-8 rotate-x-8 -rotate-2',
     leftClass: 'left-[9.5rem]',
     hoverClass: 'group-hover:left-[31.25rem]',
@@ -222,7 +275,7 @@ const cards = ref([
   {
     name: 'Nuxt',
     src: '/img/Nuxt.png',
-    shadowClass: 'shadow-black/20 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/20 desktop-hover:group-hover:shadow-black/0',
     initClass: 'rotate-y-4 -rotate-x-18 rotate-6',
     leftClass: 'left-[12rem]',
     hoverClass: 'group-hover:left-[39rem]',
@@ -230,7 +283,7 @@ const cards = ref([
   {
     name: 'Tailwind CSS',
     src: '/img/tailwindcss_.png',
-    shadowClass: 'shadow-black/0 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/0',
     initClass: 'rotate-y-4 -rotate-x-18 rotate-6',
     leftClass: 'left-[12rem]',
     hoverClass: 'group-hover:left-[46.75rem]',
@@ -238,7 +291,7 @@ const cards = ref([
   {
     name: 'Naive UI',
     src: '/img/naiveui.png',
-    shadowClass: 'shadow-black/0 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/0',
     initClass: 'rotate-y-4 -rotate-x-18 rotate-6',
     leftClass: 'left-[12rem]',
     hoverClass: 'group-hover:left-[54.5rem]',
@@ -246,7 +299,7 @@ const cards = ref([
   {
     name: 'pnpm',
     src: '/img/pnpm.png',
-    shadowClass: 'shadow-black/0 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/0',
     initClass: 'rotate-y-4 -rotate-x-18 rotate-6',
     leftClass: 'left-[12rem]',
     hoverClass: 'group-hover:left-[62.25rem]',
@@ -254,7 +307,7 @@ const cards = ref([
   {
     name: 'Node.js',
     src: '/img/Node.js.png',
-    shadowClass: 'shadow-black/0 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/0',
     initClass: 'rotate-y-4 -rotate-x-18 rotate-6',
     leftClass: 'left-[12rem]',
     hoverClass: 'group-hover:left-[70rem]',
@@ -262,7 +315,7 @@ const cards = ref([
   {
     name: 'SQLite',
     src: '/img/sqlite.png',
-    shadowClass: 'shadow-black/0 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/0',
     initClass: 'rotate-y-4 -rotate-x-18 rotate-6',
     leftClass: 'left-[12rem]',
     hoverClass: 'group-hover:left-[77.75rem]',
@@ -270,7 +323,7 @@ const cards = ref([
   {
     name: 'Git',
     src: '/img/git.png',
-    shadowClass: 'shadow-black/0 group-hover:shadow-black/0',
+    shadowClass: 'desktop-hover:shadow-black/0',
     initClass: 'rotate-y-4 -rotate-x-18 rotate-6',
     leftClass: 'left-[12rem]',
     hoverClass: 'group-hover:left-[85.5rem]',
@@ -306,171 +359,22 @@ const ShellWidth = computed(() => {
 
 <style scoped>
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-1 * var(--marquee-width))); }
+  from { transform: translateX(var(--stack-offset)); }
+  to { transform: translateX(calc(var(--stack-offset) - var(--marquee-width, 50%))); }
+}
+
+/* 两组牌各占一半，Git 和下一张 HTML 也压住同样宽的牌边 */
+@media (prefers-reduced-motion: no-preference) and ((width < 64rem) or (hover: none)) {
+  .animate-marquee { animation: marquee 22s linear infinite var(--stack-play-state); }
+  .stack-track:focus-visible .animate-marquee { animation-play-state: paused; }
 }
 
 @media (min-width: 64rem) and (hover: hover) {
-  .animate-marquee,
-  .stack-card {
-    backface-visibility: hidden;
-  }
-
   .group:hover .animate-marquee {
     animation: marquee 6s linear 600ms infinite;
   }
 
-  /* 键盘聚焦后可以逐项横向浏览。 */
-  .stack-track:focus-visible {
-    top: 0;
-    left: 17.5rem;
-    z-index: 50;
-    width: min(72rem, calc(100vw - 22.5rem));
-    height: 100%;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    background: #eff6ff;
-  }
-
-  .stack-track:focus-visible .animate-marquee {
-    width: max-content;
-    animation: none;
-  }
-
-  .stack-track:focus-visible .stack-shell {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    width: auto;
-    height: 100%;
-    padding-inline: 1rem;
-  }
-
-  .stack-track:focus-visible .stack-shell[aria-hidden="true"] { display: none; }
-  .stack-track:focus-visible .stack-card {
-    position: static;
-    width: 9.5rem;
-    height: 60%;
-    transform: none;
-    rotate: none;
-  }
-}
-
-/* 紧凑布局把原来的叠卡展开成可滑动的一排，保留标题、文案和插画的对应关系。 */
-@media (width < 64rem), (hover: none) {
-  .stack-pane {
-    height: auto;
-    padding-inline: clamp(0.75rem, 3vw, 2.5rem);
-    perspective: none;
-  }
-
-  .stack-surface { height: auto; }
-
-  .stack-frame {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas: "title art" "note art" "copy copy" "rail rail";
-    overflow: hidden;
-    clip-path: none;
-    border-radius: inherit;
-    background: white;
-  }
-
-  .stack-panel, .stack-reveal { display: contents; }
-
-  .stack-title {
-    grid-area: title;
-    align-self: end;
-    height: auto;
-    padding: 1rem 0 0 1rem;
-    font-size: clamp(1.5rem, 4.8vw, 2.5rem);
-    line-height: 1.15;
-  }
-
-  .stack-title svg, .stack-title .relative {
-    width: 2rem;
-    height: 2rem;
-  }
-  .stack-title .absolute { width: 4rem; }
-
-  .stack-note {
-    grid-area: note;
-    position: static;
-    padding: 0.6rem 1rem 1rem;
-    font-size: 0.875rem;
-    color: #4b5563;
-  }
-
-  .stack-copy {
-    grid-area: copy;
-    position: static;
-    height: auto;
-    padding: 0;
-  }
-
-  .stack-label {
-    position: static;
-    height: auto;
-    padding: 0.35rem 1rem;
-    flex-wrap: wrap;
-  }
-
-  .stack-caption {
-    padding: 0.5rem 1rem;
-    font-size: 1rem;
-  }
-
-  .stack-art {
-    grid-area: art;
-    min-height: 8rem;
-    height: auto;
-    border-radius: 0;
-  }
-
-  .stack-art img {
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .stack-track {
-    grid-area: rail;
-    position: static;
-    width: auto;
-    min-width: 0;
-    height: auto;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 1rem;
-    background: #eff6ff;
-  }
-
-  .animate-marquee { width: max-content; }
-  .stack-shell {
-    position: static;
-    display: flex;
-    gap: 0.75rem;
-    width: max-content;
-    padding: 0.8rem 1rem;
-  }
-  .stack-shell[aria-hidden="true"] { display: none; }
-
-  .stack-card {
-    position: static;
-    width: clamp(4.5rem, 13vw, 7rem);
-    height: auto;
-    aspect-ratio: 4 / 5;
-    transform: none;
-    scroll-snap-align: start;
-    box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
-  }
-
-  @media (min-width: 36rem) {
-    .stack-frame {
-      grid-template-areas: "title art" "note art" "copy art" "rail rail";
-    }
-  }
+  /* 键盘聚焦后停止滚动，方向键即可逐项浏览。 */
+  .stack-track:focus-visible .animate-marquee { animation: none; }
 }
 </style>

@@ -1,39 +1,47 @@
 <template>
-  <div class="home-banner relative w-full lg:h-94 2xl:h-[clamp(23.5rem,25vw,32rem)]">
-    <!-- 延伸 Header -->
+  <div class="home-banner relative isolate w-full">
+    <!-- 延伸页眉 -->
     <HeaderAdd />
-    <div class="relative overflow-hidden bg-slate-50 sm:bg-gray-200/30 lg:h-full">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 z-20 hidden transition-shadow duration-600 ease-in-out sm:block"
-        :class="ChengeStore.PlaneOrSolid ? 'shadow-none' : 'shadow-[inset_0_-5px_6px_rgba(0,0,0,0.2)]'"
-      ></div>
-      <img
-        class="absolute z-10 hidden max-w-none origin-top-left transition-all duration-600 ease-linear sm:-left-4 sm:block sm:w-[68%] lg:w-262 2xl:left-[calc(var(--art-gutter)-1rem)] 2xl:w-[clamp(65.5rem,62vw,75rem)]"
-        :class="ChengeStore.PlaneOrSolid ? '-top-full opacity-0 lg:-top-280 lg:opacity-100 2xl:top-0 2xl:-translate-y-full' : '-top-[17vw] sm:-top-[10vw] lg:-top-54 2xl:top-0 2xl:-translate-y-[16.5%]'"
-        src="/img/eguegugang.png"
-        alt=""
-      />
-      <div class="relative z-20 grid px-4 pt-4 pb-2 sm:flex sm:min-h-72 sm:items-center sm:py-3 sm:pr-5 sm:pl-0 lg:absolute lg:inset-0 lg:min-h-0 lg:py-0 lg:pr-10 2xl:mx-auto 2xl:max-w-site 2xl:px-10">
-        <div class="hidden min-w-0 items-center sm:flex sm:flex-1 lg:h-full lg:items-start lg:pt-22 2xl:h-auto 2xl:items-center 2xl:pt-0">
+    <!-- 头图容器，手机端的插画放在车票里 -->
+    <div class="hero-stage relative overflow-clip bg-canvas motion-safe:transition-colors motion-safe:duration-600 motion-safe:ease-in-out
+                before:absolute before:inset-0 before:bg-slate-50
+                sm:before:border-b sm:before:border-(--paper-edge)
+                sm:before:bg-[linear-gradient(112deg,var(--color-action-wash),white_52%,var(--color-rose-wash))]
+                sm:after:pointer-events-none sm:after:absolute sm:after:inset-0 sm:after:z-1
+                sm:after:shadow-[inset_0_-5px_6px_rgb(0_0_0/20%)] sm:flat:after:shadow-[inset_0_-5px_6px_transparent]
+                motion-safe:after:transition-shadow motion-safe:after:duration-600 motion-safe:after:ease-in-out">
+      <div class="hero-spread relative mx-auto max-w-site px-4 pt-4 pb-2
+                  sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.22fr)] sm:items-center sm:gap-[clamp(.75rem,2vw,3rem)]
+                  sm:[--hero-inset:clamp(1.5rem,2.8vw,3.5rem)] sm:px-[clamp(1.25rem,4.3vw,5.5rem)] sm:py-(--hero-inset)
+                  lg:grid-cols-[minmax(0,1.08fr)_minmax(0,.92fr)]">
+        <div class="hero-scene relative hidden self-stretch sm:grid">
+          <!-- 插画背景，点阵在透明尾巴前淡出 -->
+          <div aria-hidden="true"
+               class="scene-window absolute -bottom-[26%] -left-[6%] h-[131%] w-[114%] -rotate-6
+                      rounded-[50%_50%_0_0/75%_75%_0_0] border-[clamp(4px,.5vw,8px)] border-white outline-1
+                      -outline-offset-1 outline-sky
+                      bg-[color-mix(in_srgb,var(--color-sky)_51%,white)]
+                      bg-[radial-gradient(circle,rgb(255_255_255/.86)_1px,transparent_1.4px)]
+                      bg-size-[10px_10px] mask-[linear-gradient(to_right,black_62%,transparent_79%)]
+                      lg:mask-[linear-gradient(to_right,black_70%,transparent_86%)]"></div>
+          <!-- 切到平面时插画上移，左侧标题落下 -->
+          <picture class="contents">
+            <source media="(max-width: 639px)" srcset="/img/eguegugang-mobile.webp">
+            <img class="scene-art absolute top-1/2 -left-[5%] h-auto w-[114%] max-w-none -translate-y-[35%]
+                        lg:left-0 lg:w-[106%] lg:-translate-y-[34%]
+                        flat:top-0 flat:translate-y-[calc(-100%-var(--hero-inset))]
+                        lg:flat:translate-y-[calc(-100%-var(--hero-inset))]
+                        motion-safe:transition-[top,translate] motion-safe:duration-600 motion-safe:ease-in-out"
+                 src="/img/eguegugang-wide.webp"
+                 srcset="/img/eguegugang-mobile.webp 480w, /img/eguegugang-wide.webp 1440w"
+                 sizes="(min-width: 1920px) 1050px, 54vw"
+                 alt="" fetchpriority="high" width="1574" height="2048">
+          </picture>
           <BannerLeftInfo />
         </div>
-        <div class="relative w-full justify-self-center sm:w-[54%] sm:shrink-0 lg:w-[min(47%,42rem)] 2xl:w-[clamp(42rem,38vw,48rem)]">
-          <BannerRightInfo />
-        </div>
+        <!-- 右侧名片 -->
+        <BannerRightInfo />
       </div>
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-import { useTestStore } from '#imports'
-const ChengeStore = useTestStore()
-</script>
-
-<style scoped>
-/* 超宽屏继续沿用插画的局部取景。 */
-.home-banner {
-  --art-gutter: max(0px, calc((100vw - 140rem) / 2));
-}
-</style>

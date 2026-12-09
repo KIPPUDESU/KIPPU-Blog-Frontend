@@ -1,50 +1,33 @@
 <template>
-  <div
-  ref="listRef"
-  tabindex="-1"
-  class="
-  flex w-full min-w-0 scroll-mt-14 flex-col items-center outline-none">
-    <Transition :name="isNextPage ? 'fade-left' : 'fade-right'" mode="out-in">
-      <div 
-      :key="PageNum"
-      class="
-      transition-all duration-800 ease-in-out
-      grid grid-cols-1 w-full gap-3 p-3 sm:grid-cols-2 sm:gap-4 sm:p-5
-      lg:p-8 lg:gap-8
-      "
-      :class="isIre ? 'opacity-100' : 'opacity-0' "
+  <div ref="listRef" tabindex="-1" class="w-full min-w-0 scroll-mt-14 outline-none">
+    <!-- 视频列表按内容区的宽度排成一至三列。 -->
+    <div class="@container sm:p-5 lg:p-8">
+      <Transition
+        mode="out-in"
+        enter-active-class="transition-[opacity,transform] duration-300 ease-[ease-out]"
+        leave-active-class="transition-[opacity,transform] duration-300 ease-[ease-out]"
+        :enter-from-class="isNextPage ? 'opacity-0 [transform:translateX(20px)]' : 'opacity-0 [transform:translateX(-20px)]'"
+        :leave-to-class="isNextPage ? 'opacity-0 [transform:translateX(-20px)]' : 'opacity-0 [transform:translateX(20px)]'"
       >
-        <!-- 加载状态：显示骨架屏 -->
-        <template v-if="isVideosLoading">
-          <VideoCardSkeleton 
-          v-for="n in MaxVideoCard" 
-          :key="`skel-${n}`" />
-        </template>
-
-        <!-- 加载完成：显示视频列表或未找到提示 -->
-        <template v-else>
-          <VideoCard 
-          v-for="(video, index) in Videos"
-          :key="video.id" 
-          :video="video" 
-          class="opacity-0 animate-[fade-in_0.8s_ease-out_forwards]"
-          :style="{ animationDelay: `${index * 100}ms` }"
-          />
-          <div 
-          v-if="!Videos || Videos.length === 0" 
-          class="text-center text-gray-500 mt-8 col-span-full">
-            <p>未能找到任何视频...</p>
-          </div>
-        </template>
-      </div>
-    </Transition>
+        <div :key="PageNum" class="grid min-w-0 @min-[34rem]:grid-cols-2 @min-[34rem]:gap-x-5 @min-[34rem]:gap-y-7 @min-[62rem]:grid-cols-3">
+          <!-- 加载时先按封面比例占位。 -->
+          <template v-if="isVideosLoading">
+            <VideoCardSkeleton v-for="n in MaxVideoCard" :key="`skel-${n}`" />
+          </template>
+          <template v-else>
+            <VideoCard v-for="video in Videos" :key="video.id" :video="video" />
+            <p v-if="!Videos.length" class="col-span-full py-8 text-center text-muted-ink">未能找到任何视频...</p>
+          </template>
+        </div>
+      </Transition>
+    </div>
     <!-- 分页按钮 -->
-      <VideoPaginator
-        :PageNum="PageNum"
-        :has-next="!!haveNextPage?.length"
-        @subPage="subPage"
-        @addPage="addPage"
-      />
+    <VideoPaginator
+      :PageNum="PageNum"
+      :has-next="!!haveNextPage?.length"
+      @subPage="subPage"
+      @addPage="addPage"
+    />
   </div>
 </template>
 
@@ -61,25 +44,8 @@ interface Video {
 // 动画
 const listRef = ref<HTMLElement | null>(null)
 const isNextPage = ref<boolean>(true)
-const isIre = ref<boolean>(false)
-
-onMounted(() => {
-  setTimeout(() => {
-    isIre.value = true
-  },50)
-})
-
 const MaxVideoCard = 12
-const PageNum = ref(
-    (() => {
-        const PageNum = (0)
-        // 保证分页数始终为合法非负数
-        if ( PageNum < 0 ) {
-            return 0
-        }
-        return PageNum
-    })()
-)
+const PageNum = ref(0)
 
 // 视频数据获取
 const { data: videos, pending: isVideosLoading } =
@@ -147,40 +113,3 @@ watch(PageNum, () => {
     refreshHaveNextPage()
 })
 </script>
-
-<style>
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.fade-left-enter-active,
-.fade-left-leave-active {
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-}
-
-.fade-left-enter-from {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
-.fade-left-leave-to {
-  opacity: 0;
-  transform: translateX(-20px);
-}
-
-.fade-right-enter-active,
-.fade-right-leave-active {
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-}
-
-.fade-right-enter-from {
-  opacity: 0;
-  transform: translateX(-20px);
-}
-
-.fade-right-leave-to {
-  opacity: 0;
-  transform: translateX(20px);
-}
-</style>

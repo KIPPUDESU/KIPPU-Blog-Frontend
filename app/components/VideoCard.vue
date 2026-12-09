@@ -1,58 +1,54 @@
 <template>
-    <div
-    class="relative flex min-w-0 flex-col overflow-hidden bg-gray-50 shadow-lg
-           transition-all duration-500 ease-in-out hover:scale-101 hover:shadow-xl"
-    :class="ChengeStore.PlaneOrSolid ?
-      'rounded-none shadow-black/0' : 'rounded-lg shadow-black/20'"
+  <article
+    class="
+      relative grid min-w-0 grid-cols-[minmax(6.25rem,35%)_minmax(0,1fr)] items-start gap-[0.8rem]
+      border-b border-rule/65 py-4 last:border-b-0
+      @min-[34rem]:grid-cols-1 @min-[34rem]:content-start @min-[34rem]:gap-[0.6rem]
+      @min-[34rem]:border-b-0 @min-[34rem]:py-0"
     @pointerenter="DescriptionOn"
     @pointermove="DescriptionOn"
-    @pointerleave="MouseLeave">
+    @pointerleave="MouseLeave"
+  >
+    <!-- 视频封面 -->
+    <img
+      :src="video.coverUrl || '/img/egusleep.png'"
+      alt=""
+      loading="lazy"
+      class="aspect-video w-full rounded-(--paper-radius) bg-canvas object-cover
+        motion-safe:transition-[border-radius] motion-safe:duration-400 motion-safe:ease-[ease]"
+      referrerpolicy="no-referrer"
+    />
+    <!-- 标题链接铺满卡片，简介可点按展开。 -->
+    <div class="min-w-0">
+      <h2 class="text-base leading-snug font-semibold wrap-anywhere text-ink">
         <a
           :href="video.url"
           :aria-description="video.description"
           target="_blank"
           rel="noopener noreferrer"
-          class="flex min-h-22 flex-1 items-stretch lg:min-h-32
-                 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500">
-          <div class="relative w-1/3 shrink-0 overflow-hidden lg:w-5/14">
-            <img
-              :src="video.coverUrl || '/img/egusleep.png'"
-              alt=""
-              class="absolute inset-0 h-full w-full object-cover scale-110"
-              referrerpolicy="no-referrer"
-            />
-          </div>
-          <h2 class="min-w-0 self-center p-3 text-base leading-snug font-semibold wrap-anywhere text-gray-800
-                     lg:px-4 lg:pt-0 lg:pb-4 lg:text-lg">
-            {{ video.title }}
-          </h2>
-        </a>
-        <details v-if="video.description" class="video-description border-t border-gray-200 px-3 text-sm text-gray-600">
-          <summary class="content-center min-h-11 cursor-pointer">视频简介</summary>
-          <p class="pb-3 whitespace-pre-line wrap-anywhere">{{ video.description }}</p>
-        </details>
-
-        <Teleport to="body">
-            <div
-                ref="tooltipRef"
-                v-if="isDescriptionVisible"
-                class="
-                fixed z-50 px-4 pt-1 rounded-xl shadow-lg text-md text-gray-800 
-                pointer-events-none max-w-[min(24rem,100vw)] wrap-anywhere line-clamp-8
-                transition-opacity duration-100 
-                bg-white/60 backdrop-blur-lg border border-white/30"
-                :style="{ top: descriptionY + 'px', left: descriptionX + 'px', opacity: isTooltipReady ? 1 : 0 }"
-            >
-                {{ video.description }}
-            </div>
-        </Teleport>
+          class="paper-focus underline-offset-4 after:absolute after:inset-0
+            hover:text-action-ink hover:underline focus-visible:underline"
+        >{{ video.title }}</a>
+      </h2>
+      <details v-if="video.description" class="mt-0.5 text-sm text-muted-ink desktop-hover:hidden">
+        <summary class="paper-focus relative w-fit min-h-9 cursor-pointer content-center py-2 text-xs font-medium text-action-ink">视频简介</summary>
+        <p class="relative pb-2 leading-relaxed whitespace-pre-line wrap-anywhere">{{ video.description }}</p>
+      </details>
     </div>
+    <!-- 桌面悬停时，简介跟随鼠标显示。 -->
+    <Teleport to="body">
+      <div
+        v-if="isDescriptionVisible"
+        ref="tooltipRef"
+        class="paper-card pointer-events-none fixed z-50 line-clamp-8 max-w-[min(24rem,100vw)]
+          bg-paper px-4 py-2 text-sm leading-relaxed wrap-anywhere text-ink"
+        :style="{ top: descriptionY + 'px', left: descriptionX + 'px', opacity: isTooltipReady ? 1 : 0 }"
+      >{{ video.description }}</div>
+    </Teleport>
+  </article>
 </template>
 
 <script setup lang="ts">
-import { useTestStore } from '#imports'
-const ChengeStore = useTestStore()
-
 interface Video {
   id: string;
   title: string;
@@ -127,11 +123,3 @@ const DescriptionOn = async (event: PointerEvent) => {
   isTooltipReady.value = true;
 }
 </script>
-
-<style scoped>
-@media (width >= 64rem) and (hover: hover) {
-  .video-description {
-    display: none;
-  }
-}
-</style>

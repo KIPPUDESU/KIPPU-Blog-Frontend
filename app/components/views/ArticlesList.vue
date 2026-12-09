@@ -5,27 +5,34 @@ tabindex="-1"
 class="
 flex w-full min-w-0 scroll-mt-14 flex-col items-center outline-none">
     <!-- 翻页动画容器 -->
-    <Transition :name="isNextPage ? 'fade-left' : 'fade-right'" mode="out-in">
+    <Transition
+      mode="out-in"
+      enter-active-class="[transition:opacity_300ms_ease-out,transform_300ms_ease-out]!"
+      leave-active-class="[transition:opacity_300ms_ease-out,transform_300ms_ease-out]!"
+      :enter-from-class="isNextPage ? 'opacity-0! [transform:translateX(20px)]' : 'opacity-0! [transform:translateX(-20px)]'"
+      :leave-to-class="isNextPage ? 'opacity-0! [transform:translateX(-20px)]' : 'opacity-0! [transform:translateX(20px)]'"
+    >
         <div
         ref="gridRef"
         :key="initialLoading ? 'skeleton' : isPhone ? 0 : currentPage"
         class="
         transition-all duration-800 ease-in-out
-        grid w-full grid-cols-1 max-sm:divide-y max-sm:divide-slate-200/80 sm:grid-cols-3 sm:gap-4 sm:p-5
+        grid w-full grid-cols-1 max-sm:divide-y max-sm:divide-rule/70 sm:grid-cols-3 sm:gap-4 sm:p-5
         lg:flex lg:flex-wrap lg:justify-center lg:gap-0 lg:p-0 lg:pb-3
         3xl:max-w-[96rem] 3xl:gap-y-6 3xl:px-4 3xl:py-6
         3xl:*:mx-3 3xl:*:mt-0 3xl:*:w-[calc(25%_-_1.5rem)] 3xl:*:h-auto
         "
         :class="isIre ? 'opacity-100' : 'opacity-0' "
         >
+            <!-- 加载中的文章占位 -->
             <template v-if="initialLoading">
                 <ArticleCardSkeleton v-for="i in pageSize" :key="i" />
             </template>
-            <div v-else-if="initialError" class="col-span-full py-5 text-center text-sm text-slate-600">
+            <div v-else-if="initialError" class="col-span-full py-5 text-center text-sm text-muted-ink">
                 <p>文章暂时未能加载。</p>
-                <button type="button" class="min-h-11 cursor-pointer px-4 font-medium text-blue-700 underline underline-offset-4" @click="refreshArchive()">重新加载</button>
+                <button type="button" class="min-h-11 cursor-pointer px-4 paper-link font-medium underline underline-offset-4" @click="refreshArchive()">重新加载</button>
             </div>
-            <p v-else-if="!articles.length" class="col-span-full py-5 text-center text-sm text-slate-600">暂无文章</p>
+            <p v-else-if="!articles.length" class="col-span-full py-5 text-center text-sm text-muted-ink">暂无文章</p>
             <template v-else>
                 <ArticleCard
                 v-for="article in articles"
@@ -37,11 +44,11 @@ flex w-full min-w-0 scroll-mt-14 flex-col items-center outline-none">
                 classify: article.classify || '未分类',
                 path: article.path,
                 }"
-                :PlaneOrSolid="theme.PlaneOrSolid"
                 />
             </template>
         </div>
     </Transition>
+    <!-- 手机继续展开，桌面翻页 -->
     <ArticlePaginator
       v-if="archive && articles.length"
       :PageNum="currentPage"
@@ -60,7 +67,6 @@ flex w-full min-w-0 scroll-mt-14 flex-col items-center outline-none">
 </template>
 
 <script setup lang="ts">
-const theme = useTestStore()
 const listRef = useTemplateRef<HTMLElement>('listRef')
 const gridRef = useTemplateRef<HTMLElement>('gridRef')
 const isIre = ref(false)
@@ -159,36 +165,3 @@ async function showPage(page: number, append = false) {
     }
 }
 </script>
-
-<style scoped>
-.fade-left-enter-active,
-.fade-left-leave-active {
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-}
-
-.fade-left-enter-from {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
-.fade-left-leave-to {
-  opacity: 0;
-  transform: translateX(-20px);
-}
-
-.fade-right-enter-active,
-.fade-right-leave-active {
-  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
-}
-
-.fade-right-enter-from {
-  opacity: 0;
-  transform: translateX(-20px);
-}
-
-.fade-right-leave-to {
-  opacity: 0;
-  transform: translateX(20px);
-}
-</style>
-

@@ -1,146 +1,90 @@
 <template>
-    <NuxtLink :to="song.path"
+  <NuxtLink
+    :to="songHref"
     class="
-    transition-all duration-500 ease-in-out
-    flex relative items-center gap-3 p-3 w-full min-w-0 lg:h-32 lg:gap-4 lg:p-4
-    max-lg:before:absolute max-lg:before:inset-0 max-lg:before:bg-linear-to-r max-lg:before:from-white/10 max-lg:before:via-white/70 max-lg:before:to-white/90
-    hover:scale-101 cursor-pointer
-    shadow-lg hover:shadow-xl overflow-hidden"
-     :style="{ background: !isColorLoading ? getGradientBackground(song.id) : '' }"
-     :class="[
-        isColorLoading ? 'bg-gray-200' : '',
-        ChengeStore.PlaneOrSolid ? 
-        'rounded-none shadow-black/0' : 'rounded-lg shadow-black/20' 
-     ]">
-        <!-- Shimmer Layer -->
-        <div v-if="isColorLoading" class="absolute top-0 left-0 w-full h-full
-                    bg-gradient-to-r from-transparent via-white/50 to-transparent
-                    animate-[shimmer_1.5s_infinite]">
-        </div>
+      paper-focus relative flex w-full min-w-0 items-center gap-3 overflow-hidden rounded-(--paper-radius) p-3
+      text-[color:var(--song-ink,var(--color-ink))] shadow-[0_6px_14px_-5px_rgb(31_41_55_/_0.24)] flat:shadow-none
+      max-lg:before:absolute max-lg:before:inset-0 max-lg:before:bg-linear-to-r/srgb
+      max-lg:before:from-white/10 max-lg:before:via-white/70 max-lg:before:to-white/90
+      lg:min-h-32 lg:gap-4 lg:p-4
+      motion-safe:transition-[scale,border-radius,box-shadow] motion-safe:duration-400 motion-safe:ease-[ease] motion-safe:hover:scale-101"
+    :class="color ? 'bg-paper' : 'bg-gray-200'"
+    :style="songStyle"
+  >
+    <!-- 加载封面主色时的扫光 -->
+    <div
+      v-if="!color" aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-linear-to-r from-transparent via-white/50 to-transparent
+        motion-safe:animate-[shimmer_1.5s_infinite]"
+    ></div>
 
-        <!-- 封面图片 -->
-        <img
-          :src="song.image?.trim() || fallbackCover"
-          alt=""
-          class="relative size-17 shrink-0 object-cover rounded-lg sm:size-20 lg:size-auto lg:h-full"
-          @load="fetchDominantColor($event, song)"
-          @error="useFallbackCover"
-          />
-        <!-- 歌曲信息 -->
-        <div class="relative flex min-w-0 flex-col flex-grow wrap-anywhere">
-          <h2 
-          class="text-base leading-snug sm:text-lg lg:text-xl font-semibold text-gray-800">
-            {{ song.title }}
-          </h2>
-          <p 
-          class="text-sm text-gray-700 mt-1 lg:text-base lg:text-gray-600">
-            歌手: {{ song.vocalist }}
-          </p>
-          <p 
-          v-if="song.classify" 
-          class="text-xs text-gray-600 mt-1 lg:text-sm lg:text-gray-400">
-            曲风: {{ song.classify }}
-          </p>
-        </div>
-    </NuxtLink>
+    <!-- 封面图片 -->
+    <SongCover
+      :src="song.image" loading="lazy"
+      sizes="(max-width: 639px) 68px, (max-width: 1023px) 80px, 96px"
+      class="relative size-17 sm:size-20 lg:size-24"
+      @ready="sampleCover"
+    />
+
+    <!-- 歌曲信息 -->
+    <div class="relative min-w-0 flex-1 wrap-anywhere max-lg:text-gray-800">
+      <h2 class="text-base leading-snug font-semibold sm:text-lg lg:text-xl">{{ song.title }}</h2>
+      <p class="mt-1 text-sm leading-snug opacity-88 lg:text-base">歌手: {{ song.vocalist }}</p>
+      <p v-if="song.classify" class="mt-1 text-xs leading-snug opacity-78 lg:text-sm">曲风: {{ song.classify }}</p>
+    </div>
+  </NuxtLink>
 </template>
 
-
 <script setup lang="ts">
-import { useTestStore } from '#imports'
-const ChengeStore = useTestStore()
-const fallbackCover = '/img/egusleep.png'
-
 interface Song {
-  id: string;
-  title: string;
-  vocalist: string;
-  image?: string;
-  classify?: string;
-  path: string;
+  title: string
+  vocalist: string
+  image?: string
+  classify?: string
+  path: string
+  stem: string
 }
 
-const props = defineProps<{
-    song: Song
-}>()
+const props = defineProps<{ song: Song }>()
+const songHref = computed(() => props.song.path === '/songs'
+  ? `/songs/${encodeURIComponent(props.song.stem.slice('songs/'.length))}`
+  : props.song.path)
 
-// 判断颜色是否正在加载
-const isColorLoading = computed(() => !songColors.value[props.song.id]);
+const color = ref('')
+let sampledUrl: string | undefined
+watch(() => props.song.image, () => {
+  color.value = ''
+  sampledUrl = undefined
+})
 
-// 使用一个响应式对象来存储每首歌的颜色, 键是 song.id
-const songColors = ref<Record<string, string>>({})
-
-function useFallbackCover(event: Event) {
-  const image = event.target as HTMLImageElement
-  if (image.getAttribute('src') !== fallbackCover) {
-    image.src = fallbackCover
-  } else {
-    songColors.value[props.song.id] = '#808080'
-  }
-}
-
-// 函数：当图片加载完成时触发，调用 API 获取颜色
-async function fetchDominantColor(event: Event, song: any) {
-  const imageUrl = (event.target as HTMLImageElement).src
- 
-  if (imageUrl && !songColors.value[song.id]) {
+async function sampleCover(url: string) {
+  if (url === sampledUrl) return
+  sampledUrl = url
+  let nextColor = '#808080'
+  if (url) {
     try {
-      const response = await $fetch(`/api/get-color?imageUrl=${encodeURIComponent(imageUrl)}`)
-      
-      if (response && 'color' in response && typeof response.color === 'string') {
-        songColors.value[song.id] = response.color
-      } else {
-        songColors.value[song.id] = '#808080'
-      }
-    } catch (error) {
-      console.error('Failed to fetch dominant color:', error)
-      songColors.value[song.id] = '#808080'
+      const result = await $fetch<{ color?: string }>('/api/get-color', { query: { imageUrl: url } })
+      if (result.color && /^#[0-9a-f]{6}$/i.test(result.color)) nextColor = result.color
+    } catch {
+      // 取色服务不可用时，使用原设计的灰色渐变。
     }
   }
+  if (sampledUrl === url) color.value = nextColor
 }
 
-// 函数：根据歌曲 ID 获取渐变背景样式
-function getGradientBackground(songId: string): string {
-  const key = songId || 'default'
-  const color = songColors.value[key] || '#808080'
-  const endColor = adjustColor(color, -60)
-  const alpha = 0.85 
-  const alphaHex = Math.round(alpha * 255).toString(16).padStart(2, '0')
-  return `linear-gradient(135deg, ${color}${alphaHex}, ${endColor}${alphaHex})`
-}
-
-// 辅助函数：微调颜色
-function adjustColor(color: string, amount: number): string {
-  let usePound = false
-  if (color[0] === '#') {
-    color = color.slice(1)
-    usePound = true
-   }
-   if(/[^0-9a-f]/i.test(color)) return '#808080';
-   const num = parseInt(color, 16)
-   if(isNaN(num)) return '#808080';
-   let r = (num >> 16) + amount
-   if (r > 255) r = 255
-   else if (r < 0) r = 0
-   let b = ((num >> 8) & 0x00FF) + amount
-   if (b > 255) b = 255
-   else if (b < 0) b = 0
-   let g = (num & 0x0000FF) + amount
-   if (g > 255) g = 255
-   else if (g < 0) g = 0
-   const result = (g | (b << 8) | (r << 16)).toString(16).padStart(6, '0')
-   return (usePound ? '#' : '') + result
- }
+const songStyle = computed(() => {
+  if (!color.value) return
+  const rgb = [1, 3, 5].map(i => Number.parseInt(color.value.slice(i, i + 2), 16))
+  const shade = rgb.map(channel => Math.max(0, channel - 60))
+  // 按文字区域的亮度选取深浅字色，封面主色及原版 135° 渐变不受影响。
+  const weights = [0.2126, 0.7152, 0.0722]
+  const luminance = rgb.reduce((sum, channel, i) => {
+    const value = (0.85 * (channel * 0.75 + shade[i]! * 0.25) + 0.15 * 255) / 255
+    return sum + weights[i]! * (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+  }, 0)
+  return {
+    backgroundImage: `linear-gradient(135deg, ${color.value}d9, rgb(${shade.join(' ')} / 85%))`,
+    '--song-ink': luminance < 0.19 ? 'white' : 'var(--color-gray-900)',
+  }
+})
 </script>
-
-<style>
-/* 使渐变光效从左到右移动。 */
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-</style>

@@ -1,26 +1,25 @@
 <template>
-  <div class="flex w-full min-w-0">
-    <div class="flex flex-col w-full">
-      <div class="flex w-full h-36 sm:h-48 lg:h-64 bg-green-400 overflow-hidden">
-        <img class="w-full h-full object-cover object-[center_35%]" src="/img/egukek.png" alt="">
+  <div class="profile-page mt-3 overflow-hidden bg-paper sm:mt-0">
+    <!-- 头图 -->
+    <div class="h-36 overflow-hidden bg-action-wash sm:h-48 lg:h-64">
+      <img class="size-full object-cover object-[center_35%]" src="/img/egukek.png" alt="">
+    </div>
+    <div class="mx-auto max-w-[64rem] px-3 pb-6 sm:px-8 sm:pb-8">
+      <!-- 头像、名字和主页链接 -->
+      <div class="flex items-end gap-3 sm:gap-5">
+        <img src="/img/eguQQ.jpg" alt=""
+          class="relative -mt-7 size-20 shrink-0 rounded-full border-4 border-paper object-cover sm:-mt-12 sm:size-28 lg:size-32">
+        <div class="min-w-0 py-1">
+          <h3 class="text-xl leading-tight font-bold sm:text-3xl">切符</h3>
+          <a class="paper-link text-sm" href="https://x.com/aKIPPUz" target="_blank" rel="noopener noreferrer">@aKIPPUz</a>
+        </div>
       </div>
-      <div class="relative flex w-full items-start gap-3 px-3 -mt-9 pb-6 sm:gap-5 sm:px-8 sm:-mt-14 lg:gap-6 lg:-mt-22 lg:px-0 lg:pb-8">
-        <div class="relative flex shrink-0 size-18 sm:size-28 lg:size-44 lg:ml-36 p-1 rounded-full bg-white">
-          <div class="w-full h-full rounded-full overflow-hidden bg-white">
-            <img class="w-full h-full" src="/img/eguQQ.jpg" alt="">
-          </div>
-        </div>
-        <div class="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 pt-11 sm:pt-16 lg:pt-24">
-          <h1 class="text-2xl sm:text-3xl lg:text-[38px] font-semibold text-gray-800 leading-none">切符</h1>
-          <span class="text-base sm:text-xl lg:text-[28px] font-semibold text-gray-600 leading-none">@aKIPPUz</span>
-        </div>
+      <p class="mt-4 text-muted-ink" lang="ja">もっと Elegant になりたい</p>
+      <!-- 联系方式 -->
+      <div class="mt-3 flex flex-wrap gap-x-6 border-t border-rule text-sm">
+        <a class="paper-link inline-flex min-h-11 items-center" href="mailto:KIPPUDESU@OUTLOOK.COM">KIPPUDESU@OUTLOOK.COM ↗</a>
+        <a class="paper-link inline-flex min-h-11 items-center" href="https://github.com/KIPPUDESU" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </div>
 </template>
-
-<script setup lang="ts">
-</script>
-
-<style scoped>
-</style>
